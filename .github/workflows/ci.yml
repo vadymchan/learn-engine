@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chrome
       - name: Course from the template
         run: node tools/new.js sample "Sample course" self
       - run: node tools/test_dom.js sample

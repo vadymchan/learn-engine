@@ -50,20 +50,22 @@ function build(slug, { cdn = false, quiet = false } = {}) {
     js += meta.shared ? body : `{ // ${f}\n${body}\n}\n`;
   }
   js += fill(fs.readFileSync(path.join(ROOT, 'shell', 'tail.js'), 'utf8'));
-  const head = fill(fs.readFileSync(path.join(ROOT, 'shell', 'head.html'), 'utf8')).replace(
-    '{{KATEX}}',
-    () =>
-      cdn
-        ? KATEX_CDN +
-          '\n<script>' +
-          fs
-            .readFileSync(MINISEARCH, 'utf8')
-            .replace(/\/\/# sourceMappingURL.*$/m, '')
-            .replace(/<\/script/gi, '<\\/script') +
-          '</script>'
-        : KATEX_LOCAL + '\n<script src="/vendor/minisearch.js"></script>',
-  );
-  const html = head + js + '\n</script>\n</body>\n</html>\n';
+  // page.html is a whole document with three markers; functions as replacements keep any $ in the code literal
+  const css = fs.readFileSync(path.join(ROOT, 'shell', 'page.css'), 'utf8');
+  const katex = (() =>
+    cdn
+      ? KATEX_CDN +
+        '\n<script>' +
+        fs
+          .readFileSync(MINISEARCH, 'utf8')
+          .replace(/\/\/# sourceMappingURL.*$/m, '')
+          .replace(/<\/script/gi, '<\\/script') +
+        '</script>'
+      : KATEX_LOCAL + '\n<script src="/vendor/minisearch.js"></script>')();
+  const html = fill(fs.readFileSync(path.join(ROOT, 'shell', 'page.html'), 'utf8'))
+    .replace('<!-- STYLE -->', () => '<style>\n' + css + '</style>')
+    .replace('<!-- KATEX -->', () => katex)
+    .replace('<!-- SCRIPT -->', () => '<script>\n' + js + '\n</script>');
   const out = path.join(dir, 'dist');
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'script.js'), js);

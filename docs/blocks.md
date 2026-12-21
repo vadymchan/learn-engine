@@ -1,6 +1,6 @@
 # Picture blocks
 
-Shared helpers live in `shell/common.js`, their CSS in `shell/head.html`. A block written inside one
+Shared helpers live in `shell/common.js`, their CSS in `shell/page.css`. A block written inside one
 course and needed by a second one moves to `shell/`, never copied.
 
 ## Helpers in `shell/common.js`
@@ -16,7 +16,7 @@ course and needed by a second one moves to `shell/`, never copied.
 | `fmt`, `mm`, `sp`, `esc`, `vis`, `clean`              | numbers with comma, LaTeX numbers, thousand spaces, HTML escape, visible space `·`, input cleanup                                  |
 | `$`, `$$`, `css(name)`                                | query, query all, CSS variable                                                                                                     |
 
-## CSS blocks in `shell/head.html` (markup in lesson HTML)
+## CSS blocks in `shell/page.css` (markup in lesson HTML)
 
 | Class                                          | Meaning                                                        |
 | ---------------------------------------------- | -------------------------------------------------------------- |

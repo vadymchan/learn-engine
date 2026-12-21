@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <link rel="icon" href="{{FAVICON}}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- KATEX -->
+    <!-- STYLE -->
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="crumbs" id="crumbs" aria-label="Навігація">
+        <a class="home" href="/" title="Усі курси (g h)"><span class="logo">L</span>Курси</a
+        ><span class="sep">›</span>
+        <h1 class="ct"><a href="#l1" title="{{H1}} (на початок курсу, Home)">{{TITLE}}</a></h1>
+        <span class="sep">›</span><span id="crumb-lesson"></span
+        ><button
+          class="kbtn sbtn"
+          id="sopen"
+          title="Пошук у курсі ( / )"
+          aria-label="Пошук у курсі"
+        >
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M10.5 10.5 L14.5 14.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            /></svg
+          ><span>Пошук</span></button
+        ><button class="kbtn" id="keys" title="Гарячі клавіші (?)" aria-label="Гарячі клавіші">
+          ?
+        </button>
+      </nav>
+      <div class="keyhelp" id="keyhelp" hidden role="dialog" aria-label="Гарячі клавіші">
+        <div>
+          <h3>Гарячі клавіші</h3>
+          <dl>
+            <dt><kbd>←</kbd> <kbd>→</kbd></dt>
+            <dd>попередній / наступний урок</dd>
+            <dt><kbd>Home</kbd> <kbd>End</kbd></dt>
+            <dd>перший / останній урок</dd>
+            <dt><kbd>E</kbd></dt>
+            <dd>«Зрозумів»: позначити урок або зняти позначку</dd>
+            <dt><kbd>/</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd></dt>
+            <dd>пошук у цьому курсі</dd>
+            <dt><kbd>g</kbd> потім <kbd>h</kbd></dt>
+            <dd>головний екран</dd>
+            <dt><kbd>?</kbd></dt>
+            <dd>ця підказка</dd>
+            <dt><kbd>Esc</kbd></dt>
+            <dd>закрити пошук або підказку</dd>
+          </dl>
+          <div class="reset">
+            <button id="reset" class="danger">Скинути прогрес курсу</button
+            ><span id="resetq" hidden
+              >Зняти всі позначки і місце, де зупинився?
+              <button id="reset-yes" class="danger">Так, скинути</button>
+              <button id="reset-no">Ні</button></span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="keyhelp search" id="search" hidden role="dialog" aria-label="Пошук у курсі">
+        <div>
+          <div class="sbar">
+            <input
+              id="sq"
+              type="text"
+              inputmode="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Пошук у курсі"
+              aria-label="Пошук у курсі"
+            /><button
+              type="button"
+              id="sexam"
+              aria-pressed="false"
+              title="Спершу питання й терміни"
+              hidden
+            >
+              Захист</button
+            ><a id="sall" href="/#search">в усіх курсах</a>
+          </div>
+          <div id="sres" role="listbox" aria-label="Результати"></div>
+        </div>
+      </div>
+      <div class="pills" id="pills" role="navigation" aria-label="Уроки"></div>
+      <article class="lesson" id="lesson"></article>
+    </div>
+    <!-- SCRIPT -->
+  </body>
+</html>

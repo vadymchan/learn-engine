@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn</title>
+    <link rel="icon" href="{{ICON}}" />
+    <!-- STYLE -->
+  </head>
+  <body>
+    <header class="top">
+      <span class="logo">L</span>
+      <h1>Курси</h1>
+      <input
+        id="q"
+        type="search"
+        placeholder="Пошук ( / )"
+        aria-label="Пошук у курсах і уроках"
+      /><button id="keys" title="Гарячі клавіші (?)" aria-label="Гарячі клавіші">?</button>
+    </header>
+    <div class="groups" id="groups"><!-- COURSES --></div>
+    <div class="res" id="res" hidden></div>
+    <p class="empty" id="none" hidden>Нічого не знайдено.</p>
+    <p class="hint">
+      Клавіші: <kbd>1</kbd>-<kbd>9</kbd> курс, <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd
+      ><kbd>→</kbd> вибір, <kbd>Enter</kbd> відкрити, <kbd>C</kbd> продовжити останній,
+      <kbd>/</kbd> пошук по курсах і тексту уроків, <kbd>?</kbd> усі клавіші.
+    </p>
+    <script src="/vendor/minisearch.js"></script>
+    <div class="help" id="help" hidden role="dialog" aria-label="Гарячі клавіші">
+      <div>
+        <h3>Гарячі клавіші</h3>
+        <dl>
+          <dt><kbd>1</kbd>-<kbd>9</kbd></dt>
+          <dd>відкрити курс за номером</dd>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>, <kbd>J</kbd> <kbd>K</kbd></dt>
+          <dd>вибрати курс</dd>
+          <dt><kbd>Enter</kbd></dt>
+          <dd>відкрити вибраний</dd>
+          <dt><kbd>C</kbd></dt>
+          <dd>продовжити курс, відкритий останнім</dd>
+          <dt><kbd>/</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd></dt>
+          <dd>пошук: назви курсів і уроків, потім текст уроків; терпить помилки в словах</dd>
+          <dt><kbd>Esc</kbd></dt>
+          <dd>очистити пошук, закрити підказку</dd>
+          <dt><kbd>?</kbd></dt>
+          <dd>ця підказка</dd>
+          <dt>у курсі</dt>
+          <dd>
+            <kbd>←</kbd> <kbd>→</kbd> уроки, <kbd>Home</kbd> <kbd>End</kbd> перший і останній,
+            <kbd>E</kbd> «Зрозумів», <kbd>g</kbd> <kbd>h</kbd> сюди
+          </dd>
+        </dl>
+      </div>
+    </div>
+    <script src="/home.js"></script>
+  </body>
+</html>

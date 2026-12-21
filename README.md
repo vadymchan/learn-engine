@@ -45,11 +45,11 @@ The UI labels are in Ukrainian for now; English UI is on the [roadmap](ROADMAP.m
 
 ## Layout
 
-| Path     | What                                                                                     |
-| -------- | ---------------------------------------------------------------------------------------- |
-| `shell/` | the page shared by every course: theme and CSS, helpers and picture blocks, router, quiz |
-| `tools/` | server, builder, scaffolder, tests                                                       |
-| `docs/`  | how to write a course                                                                    |
+| Path     | What                                                                                                  |
+| -------- | ----------------------------------------------------------------------------------------------------- |
+| `shell/` | the page shared by every course: `page.html` and `page.css`, helpers and picture blocks, router, quiz |
+| `tools/` | server, course list page (`home.html`, `home.css`, `home-client.js`), builder, scaffolder, tests      |
+| `docs/`  | how to write a course                                                                                 |
 
 `LEARN_CONTENT` points the engine at another content folder; by default it uses the parent of
 `engine/`.
