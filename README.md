@@ -14,8 +14,8 @@ agent (Claude Code, Codex, Cursor and others) can write a course that follows th
 mkdir my-courses && cd my-courses && git init
 git submodule add https://github.com/vadymchan/learn-engine engine
 npm --prefix engine install
-node engine/tools/new.js hello "My first course"
-node engine/tools/server.js        # http://localhost:4321/c/hello/
+node engine/cli/learn.js new hello "My first course"
+node engine/cli/learn.js server     # http://localhost:4321/c/hello/
 ```
 
 Then ask your agent: "Read `engine/AGENTS.md` and write a course on <topic> in `courses/hello`."
@@ -24,15 +24,49 @@ Update the engine with `git submodule update --remote engine`.
 
 ## Commands
 
-| Command                                                      | What it does                                                                                |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `node engine/tools/new.js <slug> "<title>" [area]`           | new course from the template                                                                |
-| `node engine/tools/server.js [start\|stop\|status\|restart]` | one detached local server on port 4321                                                      |
-| `node engine/tools/build.js <slug> [--cdn]`                  | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file                     |
-| `node engine/tools/test_dom.js <slug> [1,3]`                 | jsdom check: every formula renders, every control is clicked and typed into                 |
-| `npm --prefix engine run lint`                               | ESLint on the engine (`lint:fix` fixes what it can)                                         |
-| `npm --prefix engine run format`                             | Prettier: format the engine (`format:check` only reports)                                   |
-| `node engine/tools/shoot.js <slug> [1,3]`                    | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |
+All commands go through one entry, `node engine/cli/learn.js <command>`:
+
+| Command                                 | What it does                                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `new <slug> "<title>" [area]`           | new course from the template                                                                |
+| `server [start\|stop\|status\|restart]` | one detached local server on port 4321                                                      |
+| `build <slug> [--cdn]`                  | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file                     |
+| `test <slug> [1,3]`                     | jsdom check: every formula renders, every control is clicked and typed into                 |
+| `shoot <slug> [1,3]`                    | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |
+
+Engine checks: `npm --prefix engine run lint` (ESLint), `run typecheck` (TypeScript over the JS),
+`run format` (Prettier).
+
+## A lesson
+
+A lesson is an ES module that exports the lesson object. Blocks and helpers come from `learn`,
+which the builder maps to this engine:
+
+```js
+import { stepperHTML, bindStepper, tape, $ } from 'learn';
+
+const st = { s: 0 };
+
+export default {
+  title: 'First lesson',
+  idea: 'One sentence: what the reader takes away.',
+  html: `<div class="fig" id="l1-fig"></div>${stepperHTML('l1')}`,
+  remember: ['The first thing to remember.'],
+  init() {
+    // step st.s from 0 to 8: the pattern slides along the text
+    bindStepper(
+      'l1',
+      st,
+      () => 8,
+      () => {
+        $('#l1-fig').innerHTML = tape('abracadabra', 'cad', st.s, []);
+      },
+    );
+  },
+};
+```
+
+esbuild bundles the lessons, the course's own modules and the engine into one script.
 
 ## What a course page has
 
@@ -45,11 +79,15 @@ The interface is in English. Lessons can be written in any language.
 
 ## Layout
 
-| Path     | What                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------- |
-| `shell/` | the page shared by every course: `page.html` and `page.css`, helpers and picture blocks, router, quiz |
-| `tools/` | server, course list page (`home.html`, `home.css`, `home-client.js`), builder, scaffolder, tests      |
-| `docs/`  | how to write a course                                                                                 |
+| Path        | What                                                                   |
+| ----------- | ---------------------------------------------------------------------- |
+| `blocks/`   | what lessons import from `learn`: helpers, charts, the plane, 3D scene |
+| `runtime/`  | the page itself: router, progress, keys, search                        |
+| `page/`     | `page.html` and `page.css`, the page every course shares               |
+| `home/`     | the course list on `/`                                                 |
+| `cli/`      | the `learn` command: server, builder, scaffolder, tests                |
+| `template/` | the files a new course starts from                                     |
+| `docs/`     | how to write a course                                                  |
 
 `LEARN_CONTENT` points the engine at another content folder; by default it uses the parent of
 `engine/`.
@@ -60,9 +98,9 @@ The interface is in English. Lessons can be written in any language.
 Prettier and lints them with ESLint. A clone that has its own hooks in `.git/hooks` keeps them:
 the shared hooks call them after their own work.
 
-CI scans the history for secrets (gitleaks), runs ESLint, the Prettier check and the tests on a course made from the template.
+CI scans the history for secrets (gitleaks), runs ESLint, the TypeScript check, the Prettier check and the tests on a course made from the template.
 
-To work on the engine alone, keep test courses inside it: `LEARN_CONTENT=. node tools/new.js sample "Sample"` (`courses/` is ignored here).
+To work on the engine alone, keep test courses inside it: `LEARN_CONTENT=. node cli/learn.js new sample "Sample"` (`courses/` is ignored here).
 
 ## License
 

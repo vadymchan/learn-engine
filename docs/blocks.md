@@ -1,9 +1,10 @@
 # Picture blocks
 
-Shared helpers live in `shell/common.js`, their CSS in `shell/page.css`. A block written inside one
-course and needed by a second one moves to `shell/`, never copied.
+Lessons import everything below from `learn`: `import { plane, sliderHTML } from 'learn'`. Helpers
+live in `blocks/common.js`, their CSS in `page/page.css`. A block written inside one course and
+needed by a second one moves to `blocks/` and is exported from `blocks/index.js`, never copied.
 
-## Helpers in `shell/common.js`
+## Helpers in `blocks/common.js`
 
 | Helper                                                | What it draws                                                                                                                      |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,11 +13,11 @@ course and needed by a second one moves to `shell/`, never copied.
 | `stepperHTML(id)` + `bindStepper(id, st, max, draw)`  | Back / Step / Reset / range; `draw()` after every step                                                                             |
 | `chipsBind(sel, onPick)`                              | preset buttons (`.chips`), one active                                                                                              |
 | `lineChart(cv, o)`, `barChart(cv, o)`, `swatches(ss)` | canvas charts, redrawn on theme change via `redraw`                                                                                |
-| `quizBind(sel, scoreSel, items)`                      | quiz `{q, o, a, e}`, verdict in words, progress dots (see `tools/template/src/l99.js`)                                             |
+| `quizBind(sel, scoreSel, items)`                      | quiz `{q, o, a, e}`, verdict in words, progress dots (see `template/src/l99.js`)                                                   |
 | `fmt`, `mm`, `sp`, `esc`, `vis`, `clean`              | rounded numbers with a real minus sign, LaTeX numbers, thousand spaces, HTML escape, visible space `·`, input cleanup              |
 | `$`, `$$`, `css(name)`                                | query, query all, CSS variable                                                                                                     |
 
-## CSS blocks in `shell/page.css` (markup in lesson HTML)
+## CSS blocks in `page/page.css` (markup in lesson HTML)
 
 | Class                                          | Meaning                                                        |
 | ---------------------------------------------- | -------------------------------------------------------------- |
@@ -37,7 +38,7 @@ course and needed by a second one moves to `shell/`, never copied.
 | `.prog`                                        | progress dots                                                  |
 | `.tag.req`, `.tag.own`                         | given requirement vs own decision                              |
 
-## Plane and animation (`shell/plane.js`, 3Blue1Brown style)
+## Plane and animation (`blocks/plane.js`, 3Blue1Brown style)
 
 | Helper                                                                               | What it does                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -55,4 +56,4 @@ Colours: `--ivec` (î, green), `--jvec` (ĵ, red), `--vvec` (the vector, purple)
 `cv` colour text the same way. Draw with `PC()` colours so both themes work; give the lesson a
 `redraw` that calls `P.draw()`.
 
-`shell/space3d.js` is a small 3D scene on a 2D canvas: y up, right-handed, drag to turn the view, 3x3 matrices as columns `[î, ĵ, k̂]`.
+`blocks/space3d.js` is a small 3D scene on a 2D canvas: y up, right-handed, drag to turn the view, 3x3 matrices as columns `[î, ĵ, k̂]`.

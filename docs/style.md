@@ -81,7 +81,7 @@ Box names below: "main idea" is `.idea`, "remember" is `.rem`.
 - Text labels go next to data-sized bars, never inside: a short bar cuts the text.
 - Bold in running text is highlighted (orange, `--seq`); plain bold is hard to see.
 - Tables of raw numbers go into a collapsible; the visible part is a chart or bars.
-- No autoplay (`AUTOPLAY = false` in `shell/common.js`).
+- No autoplay (`AUTOPLAY = false` in `blocks/common.js`).
 
 ## Lesson frame
 
