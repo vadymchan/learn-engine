@@ -1,0 +1,10 @@
+{
+  "title": "{{TITLE}}",
+  "h1": "{{TITLE}}",
+  "area": "{{AREA}}",
+  "source": "",
+  "artifact": "",
+  "artifact_slug": "",
+  "icon": { "glyph": "?", "color": "#b86b00" },
+  "pre": []
+}

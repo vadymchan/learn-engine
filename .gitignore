@@ -1,0 +1,5 @@
+node_modules/
+courses/*/dist/
+shots/
+.server.log
+/courses/

@@ -1,0 +1,21 @@
+{
+  "name": "learn-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engine for visual interactive courses written by an AI coding agent: lessons with pictures, step-by-step interactives and a quiz, served on localhost",
+  "license": "MIT",
+  "repository": "github:vadymchan/learn-engine",
+  "scripts": {
+    "serve": "node serve.js",
+    "build": "node tools/build.js",
+    "test": "node tools/test_dom.js"
+  },
+  "dependencies": {
+    "katex": "0.16.9",
+    "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "playwright": "^1.65.2"
+  }
+}
