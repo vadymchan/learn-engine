@@ -5,17 +5,23 @@ const fs = require('fs'),
   path = require('path');
 const { ENGINE: ROOT, COURSES } = require('./paths.js');
 const cache = {};
+
 function newest(dir) {
   let t = 0;
+
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name === 'dist' || e.name.startsWith('.')) continue;
     const p = path.join(dir, e.name);
+
     t = Math.max(t, e.isDirectory() ? newest(p) : fs.statSync(p).mtimeMs);
   }
+
   return t;
 }
+
 function lessons(slug) {
   const { JSDOM, VirtualConsole } = require('jsdom');
+
   require('./build.js').build(slug, { quiet: true });
   const dir = path.join(COURSES, slug, 'dist');
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'),
@@ -32,6 +38,7 @@ function lessons(slug) {
     },
   );
   const w = dom.window;
+
   w.matchMedia = () => ({ addEventListener() {}, matches: false });
   w.scrollTo = () => {};
   // run only the lesson definitions: cut the shell router off so nothing renders
@@ -54,28 +61,36 @@ function lessons(slug) {
         clean(div.textContent) + ' ' + clean((l.remember || []).join(' ').replace(/<[^>]+>/g, ' ')),
     };
   });
+
   w.close();
   return out;
 }
+
 function docs() {
   const dir = COURSES,
     shell = newest(path.join(ROOT, 'shell')),
     all = [];
+
   for (const slug of fs.readdirSync(dir)) {
     const cdir = path.join(dir, slug);
+
     if (!fs.existsSync(path.join(cdir, 'course.json'))) continue;
     const meta = JSON.parse(fs.readFileSync(path.join(cdir, 'course.json'), 'utf8')),
       t = Math.max(newest(cdir), shell);
+
     if (!cache[slug] || cache[slug].t !== t) {
       let ls;
+
       try {
         ls = lessons(slug);
       } catch (e) {
         ls = [];
         console.error('search: ' + slug + ': ' + e.message);
       }
+
       cache[slug] = { t, ls };
     }
+
     all.push({
       id: slug,
       kind: 'course',
@@ -98,11 +113,15 @@ function docs() {
       }),
     );
   }
+
   return all;
 }
+
 module.exports = { docs };
+
 if (require.main === module) {
   const d = docs();
+
   console.log(
     d.length +
       ' docs; ' +

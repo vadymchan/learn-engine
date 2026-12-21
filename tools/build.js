@@ -18,8 +18,10 @@ function favicon(icon = {}) {
     ),
     fs2 = [...g].length > 2 ? 26 : [...g].length > 1 ? 32 : 50;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${icon.color || '#1f5fbf'}"/><text x="32" y="34" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="${fs2}" fill="#fff" text-anchor="middle" dominant-baseline="central">${g}</text></svg>`;
+
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
+
 function build(slug, { cdn = false, quiet = false } = {}) {
   const dir = path.join(COURSES, slug),
     src = path.join(dir, 'src');
@@ -37,18 +39,22 @@ function build(slug, { cdn = false, quiet = false } = {}) {
   let js = (meta.pre || [])
     .map((f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^if \(typeof module.*$/gm, ''))
     .join('\n');
+
   js += fs.readFileSync(path.join(ROOT, 'shell', 'common.js'), 'utf8');
   for (const f of fs
     .readdirSync(path.join(ROOT, 'shell'))
     .filter((f) => f.endsWith('.js') && f !== 'common.js' && f !== 'tail.js')
     .sort())
     js += fs.readFileSync(path.join(ROOT, 'shell', f), 'utf8');
+
   // each lesson file in its own block: its const/let names cannot clash with another lesson's
   // (course.json "shared": true keeps the old flat scope for courses whose lessons share helpers)
   for (const f of lessons) {
     const body = fs.readFileSync(path.join(src, f), 'utf8');
+
     js += meta.shared ? body : `{ // ${f}\n${body}\n}\n`;
   }
+
   js += fill(fs.readFileSync(path.join(ROOT, 'shell', 'tail.js'), 'utf8'));
   // page.html is a whole document with three markers; functions as replacements keep any $ in the code literal
   const css = fs.readFileSync(path.join(ROOT, 'shell', 'page.css'), 'utf8');
@@ -67,6 +73,7 @@ function build(slug, { cdn = false, quiet = false } = {}) {
     .replace('<!-- KATEX -->', () => katex)
     .replace('<!-- SCRIPT -->', () => '<script>\n' + js + '\n</script>');
   const out = path.join(dir, 'dist');
+
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'script.js'), js);
   fs.writeFileSync(path.join(out, 'index.html'), html);
@@ -77,13 +84,17 @@ function build(slug, { cdn = false, quiet = false } = {}) {
     );
   return path.join(out, 'index.html');
 }
+
 module.exports = { build, favicon, ROOT };
+
 if (require.main === module) {
   const slug = process.argv[2];
+
   if (!slug) {
     console.log('Usage: node tools/build.js <slug> [--cdn]');
     process.exit(1);
   }
+
   try {
     build(slug, { cdn: process.argv.includes('--cdn') });
   } catch (e) {

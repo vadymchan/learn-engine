@@ -5,15 +5,18 @@ const path = require('path'),
   { ENGINE: ROOT, COURSES } = require('./paths.js'),
   slug = process.argv[2],
   dir = path.join(COURSES, slug || '');
+
 if (!slug) {
   console.log('Usage: node tools/test_dom.js <slug> [lessons, e.g. 1,3]');
   process.exit(1);
 }
+
 require('./build.js').build(slug, { quiet: true });
 const html = fs.readFileSync(dir + '/dist/index.html', 'utf8');
 const script = fs.readFileSync(dir + '/dist/script.js', 'utf8');
 const errors = [];
 const vc = new VirtualConsole();
+
 vc.on('jsdomError', (e) => {
   if (!/Not implemented: HTMLCanvasElement|scrollTo/.test(String(e.message)))
     errors.push('jsdom: ' + e.message);
@@ -31,6 +34,7 @@ const dom = new JSDOM(
   },
 );
 const w = dom.window;
+
 w.matchMedia = () => ({ addEventListener() {}, matches: false });
 w.scrollTo = () => {};
 w.eval(fs.readFileSync(ROOT + '/node_modules/katex/dist/katex.min.js', 'utf8'));
@@ -42,9 +46,11 @@ const hooks = fs.existsSync(dir + '/interact.js')
   ? require(dir + '/interact.js')
   : new Proxy({}, { get: () => require('./fuzz.js') });
 const rep = [];
+
 for (let i = 1; i <= N; i++) {
   if (only && !only.includes(i)) continue;
   const before = errors.length;
+
   try {
     w.location.hash = 'l' + i;
     w.__render();
@@ -53,9 +59,11 @@ for (let i = 1; i <= N; i++) {
     const bad = d.querySelectorAll('.katex-error').length,
       ok = d.querySelectorAll('.katex').length;
     let extra = '';
+
     if (hooks[i]) extra = hooks[i](w, d) || '';
     w.__typeset();
     const bad2 = d.querySelectorAll('.katex-error').length;
+
     if (bad || bad2)
       errors.push(
         `L${i} KaTeX: ` +
@@ -70,12 +78,15 @@ for (let i = 1; i <= N; i++) {
     const txt = d.querySelector('#lesson').textContent;
     const mm = txt.match(/.{0,30}(undefined|NaN|\[object).{0,30}/);
     const undef = mm ? ' TEXT-HAS-undefined/NaN: ' + mm[0] : '';
+
     rep.push(`L${i} ${w.__L[i - 1].title}: katex ${ok}, errors ${bad}/${bad2}${undef} ${extra}`);
   } catch (e) {
     errors.push(`L${i} exception: ${e.stack.split('\n').slice(0, 3).join(' | ')}`);
   }
+
   if (errors.length > before) rep.push('   ^ errors in L' + i);
 }
+
 console.log(rep.join('\n'));
 if (errors.length) {
   console.log('ERRORS:\n' + [...new Set(errors)].join('\n'));

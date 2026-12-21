@@ -10,4 +10,5 @@ const CONTENT = process.env.LEARN_CONTENT
   : fs.existsSync(path.join(ENGINE, 'courses'))
     ? ENGINE
     : path.dirname(ENGINE);
+
 module.exports = { ENGINE, CONTENT, COURSES: path.join(CONTENT, 'courses') };

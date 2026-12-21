@@ -8,10 +8,12 @@ const { start } = require('../serve.js');
 const { CONTENT: ROOT } = require('./paths.js');
 const args = process.argv.slice(2),
   slug = args[0];
+
 if (!slug) {
   console.log('Usage: node tools/shoot.js <slug> [1,3] [--mobile-only|--desktop-only] [--no-png]');
   process.exit(1);
 }
+
 const only = args[1] && /^[\d,]+$/.test(args[1]) ? args[1].split(',').map(Number) : null;
 const sizes = [
   ['desktop', 1280, 900],
@@ -38,17 +40,23 @@ function audit() {
   const scroller = (el) => {
     for (let p = el.parentElement; p; p = p.parentElement) {
       const o = getComputedStyle(p).overflowX;
+
       if (o === 'auto' || o === 'scroll') return true;
     }
+
     return false;
   };
+
   if (document.documentElement.scrollWidth > vw + 1)
     out.push(`page scrolls sideways: ${document.documentElement.scrollWidth}px > ${vw}px`);
+
   for (const el of document.querySelectorAll('#lesson *')) {
     const r = el.getBoundingClientRect();
+
     if (!r.width || !r.height) continue;
     const cs = getComputedStyle(el);
     const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+
     if (
       el.scrollWidth > el.clientWidth + 1 &&
       el.clientWidth > 0 &&
@@ -58,6 +66,7 @@ function audit() {
       el.children.length === 0
     ) {
       const k = 'cut ' + name(el) + text;
+
       if (!seen.has(k)) {
         seen.add(k);
         out.push(
@@ -65,8 +74,10 @@ function audit() {
         );
       }
     }
+
     if (r.right > vw + 1 && !scroller(el) && !el.closest('.katex')) {
       const k = 'wide ' + name(el);
+
       if (!seen.has(k)) {
         seen.add(k);
         out.push(
@@ -75,7 +86,9 @@ function audit() {
       }
     }
   }
+
   const ke = document.querySelectorAll('.katex-error').length;
+
   if (ke) out.push(`KaTeX errors: ${ke}`);
   return out.slice(0, 15);
 }
@@ -85,9 +98,11 @@ function audit() {
     port = srv.address().port;
   const browser = await chromium.launch({ channel: 'chrome' });
   const dir = path.join(ROOT, 'shots', slug);
+
   fs.mkdirSync(dir, { recursive: true });
   let total = 0,
     count = 0;
+
   try {
     for (const [nm, w, h] of sizes) {
       const page = await browser.newPage({
@@ -95,10 +110,12 @@ function audit() {
         deviceScaleFactor: 1,
       });
       const errs = [];
+
       page.on('pageerror', (e) => errs.push(e.message));
       page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
       await page.goto(`http://localhost:${port}/c/${slug}/#l1`, { waitUntil: 'networkidle' });
       count = await page.evaluate(() => L.length);
+
       for (let i = 1; i <= count; i++) {
         if (only && !only.includes(i)) continue;
         await page.evaluate((n) => {
@@ -106,21 +123,25 @@ function audit() {
         }, i);
         await page.waitForTimeout(350);
         const probs = await page.evaluate(audit);
+
         errs.splice(0).forEach((e) => probs.push('JS error: ' + e));
         total += probs.length;
         const f = path.join(dir, `l${String(i).padStart(2, '0')}-${nm}.png`);
+
         if (png) await page.screenshot({ path: f, fullPage: true });
         console.log(
           `L${i} ${nm}: ${probs.length ? probs.length + ' problem(s)' : 'ok'}${png ? '  ' + path.relative(ROOT, f) : ''}`,
         );
         probs.forEach((p) => console.log('   - ' + p));
       }
+
       await page.close();
     }
   } finally {
     await browser.close();
     srv.close();
   }
+
   console.log(total ? `${total} problem(s)` : 'no layout problems found');
   process.exitCode = total ? 1 : 0;
 })();

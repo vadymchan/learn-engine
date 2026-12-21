@@ -12,7 +12,8 @@
     "test": "node tools/test_dom.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint:fix": "eslint --fix ."
   },
   "dependencies": {
     "katex": "0.16.9",
@@ -29,7 +30,10 @@
     "prettier": "^3.10.3"
   },
   "lint-staged": {
-    "*.{js,json,md,html,css,yml}": "prettier --write",
-    "*.js": "eslint"
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,html,css,yml}": "prettier --write"
   }
 }

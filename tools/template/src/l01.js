@@ -2,6 +2,7 @@
    1. Example lesson: replace. Pattern: one short sentence -> picture -> terms (.lgd) -> try it -> remember.
    ===================================================================== */
 const s1 = { s: 0 };
+
 L.push({
   title: 'First lesson',
   ref: 'source: chapter ...',
@@ -19,6 +20,7 @@ L.push({
     const t = 'abracadabra',
       p = 'cad',
       max = t.length - p.length;
+
     bindStepper(
       'l1',
       s1,
@@ -26,6 +28,7 @@ L.push({
       () => {
         const i = s1.s,
           ok = t.slice(i, i + p.length) === p;
+
         $('#l1-fig').innerHTML = tape(
           t,
           p,

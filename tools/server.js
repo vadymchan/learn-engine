@@ -18,16 +18,19 @@ function probe() {
   return new Promise((done) => {
     const req = http.get(`${URL}__learn`, { timeout: 1500 }, (res) => {
       let b = '';
+
       res.on('data', (c) => (b += c));
       res.on('end', () => {
         try {
           const j = JSON.parse(b);
+
           done(j.pid ? j : 'other');
         } catch (e) {
           done('other');
         }
       });
     });
+
     req.on('timeout', () => {
       req.destroy();
       done(null);
@@ -35,15 +38,19 @@ function probe() {
     req.on('error', () => done(null));
   });
 }
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function start() {
   const p = await probe();
+
   if (p && p !== 'other') return console.log(`already running: ${URL} (pid ${p.pid})`);
+
   if (p === 'other') {
     console.log(`port ${PORT} is taken by another program`);
     process.exit(1);
   }
+
   const out = fs.openSync(LOG, 'a');
   const child = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(PORT)], {
     cwd: ROOT,
@@ -51,32 +58,44 @@ async function start() {
     stdio: ['ignore', out, out],
     windowsHide: true,
   });
+
   child.unref();
+
   for (let i = 0; i < 20; i++) {
     await wait(250);
     const q = await probe();
+
     if (q && q !== 'other') return console.log(`started: ${URL} (pid ${q.pid}, log .server.log)`);
   }
+
   console.log('did not answer in 5 s, see .server.log');
   process.exit(1);
 }
+
 async function stop() {
   const p = await probe();
+
   if (!p) return console.log('not running');
+
   if (p === 'other') {
     console.log(`port ${PORT} is taken by another program, not touching it`);
     process.exit(1);
   }
+
   process.kill(p.pid);
+
   for (let i = 0; i < 20; i++) {
     await wait(150);
     if (!(await probe())) return console.log(`stopped (pid ${p.pid})`);
   }
+
   console.log(`pid ${p.pid} still answers`);
   process.exit(1);
 }
+
 async function status() {
   const p = await probe();
+
   console.log(
     !p
       ? 'not running'

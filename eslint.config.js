@@ -9,8 +9,10 @@ const fs = require('fs'),
 // for the others and for lessons. Collect those names, so no-undef still catches typos.
 const SHELL = path.join(__dirname, 'shell');
 const shared = {};
+
 for (const f of fs.readdirSync(SHELL).filter((f) => f.endsWith('.js'))) {
   const src = fs.readFileSync(path.join(SHELL, f), 'utf8');
+
   for (const m of src.matchAll(
     /^(?:async\s+)?(?:function\s*\*?\s*([\w$]+)|(?:const|let|var|class)\s+([\w$]+))/gm,
   ))
@@ -29,6 +31,15 @@ module.exports = [
     rules: {
       'no-empty': ['error', { allowEmptyCatch: true }],
       'no-unused-vars': ['error', { caughtErrors: 'none' }],
+      // a blank line around functions, classes and multi-line blocks, so the code reads in sections
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: ['function', 'class', 'multiline-block-like'] },
+        { blankLine: 'always', prev: ['function', 'class', 'multiline-block-like'], next: '*' },
+        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
+        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        { blankLine: 'always', prev: 'directive', next: '*' },
+      ],
     },
   },
   {

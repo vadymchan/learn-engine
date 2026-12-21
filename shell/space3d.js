@@ -27,6 +27,7 @@ const rot3 = (axis, deg) => {
   const r = (deg * Math.PI) / 180,
     c = Math.cos(r),
     s = Math.sin(r);
+
   if (axis === 'x') return [1, 0, 0, 0, c, s, 0, -s, c];
   if (axis === 'y') return [c, 0, -s, 0, 1, 0, s, 0, c];
   return [c, s, 0, -s, c, 0, 0, 0, 1];
@@ -51,6 +52,7 @@ function space3d(cv, o = {}) {
     mirror: false,
     scene: () => [],
   };
+
   S.proj = ([x, y, z]) => {
     if (S.mirror) z = -z;
     const a = (S.yaw * Math.PI) / 180,
@@ -58,14 +60,19 @@ function space3d(cv, o = {}) {
     const X = x * Math.cos(a) + z * Math.sin(a);
     let Z = -x * Math.sin(a) + z * Math.cos(a);
     const Y = y * Math.cos(b) - Z * Math.sin(b);
+
     Z = y * Math.sin(b) + Z * Math.cos(b);
     const f = 16 / (16 - Z); // mild perspective: nearer looks a bit bigger
+
     return [S.cx + X * S.scale * f, S.cy - Y * S.scale * f, Z];
   };
+
   S.draw = () => {
     const { ctx, w, h } = sizeCanvas(cv, S.h);
+
     if (!ctx) return;
     const c = PC();
+
     S.cx = w / 2;
     S.cy = h / 2 + 20;
     ctx.fillStyle = c.bg;
@@ -74,6 +81,7 @@ function space3d(cv, o = {}) {
       M = S.M,
       T = (p) => mul3(M, p);
     const L = (a, b, col, wd, alpha, dash) => items.push({ k: 'l', a, b, col, wd, alpha, dash });
+
     if (S.grid)
       for (let k = -4; k <= 4; k++) {
         // floor grid y = 0: faint plain one and the moving one
@@ -82,6 +90,7 @@ function space3d(cv, o = {}) {
         L(T([k, 0, -4]), T([k, 0, 4]), c.grid, 1, 0.4);
         L(T([-4, 0, k]), T([4, 0, k]), c.grid, 1, 0.4);
       }
+
     if (S.cube) {
       // unit cube carried by M
       const V = [
@@ -94,6 +103,7 @@ function space3d(cv, o = {}) {
         [1, 1, 1],
         [0, 1, 1],
       ].map(T);
+
       [
         [0, 1],
         [1, 2],
@@ -109,6 +119,7 @@ function space3d(cv, o = {}) {
         [3, 7],
       ].forEach(([p, q]) => L(V[p], V[q], c.mu, 1.2, 0.8));
     }
+
     for (const it of S.scene()) {
       if (it.t === 'line') L(it.a, it.b, it.c || c.v, it.w || 2, it.o ?? 1, it.dash);
       else if (it.t === 'arrow')
@@ -140,18 +151,23 @@ function space3d(cv, o = {}) {
           alpha: it.o ?? 1,
         });
     }
+
     const depth = (it) => {
       const pts = it.k === 'p' ? it.pts : it.k === 'd' ? [it.p] : [it.a, it.b];
+
       return pts.reduce((s, p) => s + S.proj(p)[2], 0) / pts.length;
     };
+
     items.forEach((it) => {
       it.z = depth(it);
     });
     items.sort((p, q) => p.z - q.z); // far first
     ctx.font = '13px ' + css('--font-mono');
     ctx.textBaseline = 'middle';
+
     const label = (s, x, y, col) => {
       const tw = ctx.measureText(s).width;
+
       ctx.globalAlpha = 0.85;
       ctx.fillStyle = c.bg;
       ctx.fillRect(x - 3, y - 10, tw + 6, 20);
@@ -159,18 +175,21 @@ function space3d(cv, o = {}) {
       ctx.fillStyle = col;
       ctx.fillText(s, x, y);
     };
+
     for (const it of items) {
       ctx.globalAlpha = it.alpha ?? 1;
       ctx.strokeStyle = it.col;
       ctx.fillStyle = it.col;
       ctx.lineWidth = it.wd || 1;
       ctx.setLineDash(it.dash ? [6, 5] : []);
+
       if (it.k === 'l' || it.k === 'a') {
         const A = S.proj(it.a),
           B = S.proj(it.b),
           dx = B[0] - A[0],
           dy = B[1] - A[1],
           Ln = Math.hypot(dx, dy);
+
         if (it.k === 'l') {
           ctx.beginPath();
           ctx.moveTo(A[0], A[1]);
@@ -180,6 +199,7 @@ function space3d(cv, o = {}) {
           const ux = dx / Ln,
             uy = dy / Ln,
             hl = Math.min(12, Ln * 0.45);
+
           ctx.beginPath();
           ctx.moveTo(A[0], A[1]);
           ctx.lineTo(B[0] - ux * hl * 0.8, B[1] - uy * hl * 0.8);
@@ -197,6 +217,7 @@ function space3d(cv, o = {}) {
         ctx.beginPath();
         it.pts.forEach((p, k) => {
           const q = S.proj(p);
+
           k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
         });
         ctx.closePath();
@@ -207,19 +228,24 @@ function space3d(cv, o = {}) {
         ctx.stroke();
       } else if (it.k === 'd') {
         const q = S.proj(it.p);
+
         ctx.beginPath();
         ctx.arc(q[0], q[1], it.r, 0, 7);
         ctx.fill();
         if (it.lab) label(it.lab, q[0] + 8, q[1] - 10, it.col);
       }
+
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
     }
+
     ctx.fillStyle = c.mu;
     ctx.font = '12px ' + css('--font-body');
     ctx.fillText('drag to turn the view', 10, h - 12);
   };
+
   let drag = null;
+
   cv.classList.add('plane', 'canGrab');
   cv.addEventListener('pointerdown', (e) => {
     drag = [e.clientX, e.clientY, S.yaw, S.pitch];
@@ -233,10 +259,12 @@ function space3d(cv, o = {}) {
     S.pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * 0.4));
     S.draw();
   });
+
   const up = () => {
     drag = null;
     cv.classList.remove('grabbing');
   };
+
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', up);
   return S;
@@ -252,6 +280,7 @@ const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
 const S4 = (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
 const R4 = (axis, deg) => {
   const R = rot3(axis, deg);
+
   return [R[0], R[1], R[2], 0, R[3], R[4], R[5], 0, R[6], R[7], R[8], 0, 0, 0, 0, 1];
 };
 const vnorm = (v) => vsc(v, 1 / (vlen(v) || 1));
@@ -260,6 +289,7 @@ const lookAt4 = (eye, target, up = [0, 1, 0]) => {
   const f = vnorm(vadd(target, vsc(eye, -1))),
     r = vnorm(cross3(f, up)),
     u = cross3(r, f);
+
   return [
     r[0],
     u[0],
@@ -282,6 +312,7 @@ const lookAt4 = (eye, target, up = [0, 1, 0]) => {
 // OpenGL perspective: fovy in degrees, NDC z in [-1, 1], w_clip = -z_view
 const persp4 = (fovy, aspect, n, f) => {
   const t = 1 / Math.tan((fovy * Math.PI) / 360);
+
   return [
     t / aspect,
     0,

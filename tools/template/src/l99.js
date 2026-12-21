@@ -9,6 +9,7 @@ const QUIZ = [
     e: 'Why, in one sentence.',
   },
 ];
+
 L.push({
   title: 'Check yourself',
   ref: '',

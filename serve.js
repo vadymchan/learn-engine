@@ -26,8 +26,10 @@ const esc = (s) =>
     /[&<>"]/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
   );
+
 function courses() {
   const d = COURSES;
+
   return fs
     .readdirSync(d)
     .filter((s) => fs.existsSync(path.join(d, s, 'course.json')))
@@ -36,7 +38,9 @@ function courses() {
       ...JSON.parse(fs.readFileSync(path.join(d, s, 'course.json'), 'utf8')),
     }));
 }
+
 const AREA = { university: 'University', work: 'Work', self: 'Personal' };
+
 function list() {
   const cs = courses().map((c) => ({
     ...c,
@@ -64,11 +68,13 @@ function list() {
     .join('');
   // tools/home.html and home.css are read on every request, so edits apply without a restart
   const T = (f) => fs.readFileSync(path.join(ENGINE, 'tools', f), 'utf8');
+
   return T('home.html')
     .replace('{{ICON}}', () => favicon({ glyph: 'L', color: '#12795a' }))
     .replace('<!-- STYLE -->', () => '<style>\n' + T('home.css') + '</style>')
     .replace('<!-- COURSES -->', () => body || '<p>No courses yet.</p>');
 }
+
 function send(res, code, body, type) {
   res.writeHead(code, {
     'Content-Type': type || 'text/plain; charset=utf-8',
@@ -76,6 +82,7 @@ function send(res, code, body, type) {
   });
   res.end(body);
 }
+
 function file(res, f) {
   fs.readFile(f, (e, b) =>
     e
@@ -83,15 +90,20 @@ function file(res, f) {
       : send(res, 200, b, TYPES[path.extname(f)] || 'application/octet-stream'),
   );
 }
+
 function handler(req, res) {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+
   if (u === '/__learn')
     return send(res, 200, JSON.stringify({ pid: process.pid, root: CONTENT }), 'application/json');
+
   if (u === '/favicon.ico') {
     res.writeHead(204);
     return res.end();
   }
+
   if (u === '/') return send(res, 200, list(), TYPES['.html']);
+
   if (u === '/search.json') {
     try {
       return send(
@@ -104,32 +116,39 @@ function handler(req, res) {
       return send(res, 500, e.message);
     }
   }
+
   if (u === '/home.js') return file(res, path.join(ENGINE, 'tools', 'home-client.js'));
   if (u === '/vendor/minisearch.js')
     return file(res, path.join(ENGINE, 'node_modules', 'minisearch', 'dist', 'umd', 'index.js'));
   let m = /^\/vendor\/katex\/(.+)$/.exec(u);
+
   if (m && !m[1].includes('..'))
     return file(res, path.join(ENGINE, 'node_modules', 'katex', 'dist', m[1]));
   m = /^\/c\/([\w-]+)\/?$/.exec(u);
+
   if (m) {
     if (!u.endsWith('/')) {
       res.writeHead(301, { Location: u + '/' });
       return res.end();
     }
+
     try {
       return file(res, B().build(m[1], { quiet: true }));
     } catch (e) {
       return send(res, 500, 'Build failed:\n' + (e.stderr ? e.stderr.toString() : e.message));
     }
   }
+
   m = /^\/c\/([\w-]+)\/(.+)$/.exec(u);
   if (m && !m[2].includes('..')) return file(res, path.join(COURSES, m[1], 'assets', m[2]));
   send(res, 404, 'not found');
 }
+
 function start(port = PORT) {
   return new Promise((r) => {
     const srv = http.createServer(handler).listen(port, '127.0.0.1', () => r(srv));
   });
 }
+
 module.exports = { start };
 if (require.main === module) start().then(() => console.log(`Learn: http://localhost:${PORT}`));
