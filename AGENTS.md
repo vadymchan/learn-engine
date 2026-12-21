@@ -19,6 +19,8 @@ To write or change a course, read in this order:
 Rules for changes to the engine itself:
 
 - The engine knows nothing about a person: no names, emails, local paths, employers, course names.
+- `npm run lint` passes. A name declared at the top of a `shell/` file is a global for lessons;
+  `eslint.config.js` collects those names, so a typo is still an error.
 - Run `node tools/test_dom.js <slug>` and `node tools/shoot.js <slug>` on at least one course
   after any change to `shell/` or `tools/`.
 - A new key or UI element follows the "Shell UI" section of `docs/style.md`.

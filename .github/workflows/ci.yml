@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm run lint
       - run: npx playwright install --with-deps chromium
       - name: Course from the template
         run: node tools/new.js sample "Sample course" self

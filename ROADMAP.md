@@ -4,7 +4,7 @@
 
 - Engine split from a private course repo, used as a submodule.
 - Authoring docs and agent instructions.
-- CI: secret scan (gitleaks) and tests on a course from the template.
+- CI: secret scan (gitleaks), ESLint, tests on a course from the template.
 
 ## Next
 

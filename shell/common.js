@@ -130,9 +130,6 @@ function barChart(cv, o) { // o: {cats, series:[{name,color,vals}], ymax, yd, h}
   });
 }
 const swatches = ss => `<div class="legend">${ss.map(s => `<span class="sw"><i style="background:var(${s.color});${s.dash ? 'opacity:.7' : ''}"></i>${s.name}</span>`).join('')}</div>`;
-const row = (algo, M, p) => D.times.find(r => r.algo === algo && r.M === M && r.p === p);
-const opsRow = (algo, M) => D.ops.find(r => r.algo === algo && r.M === M);
-const NAME = { bm: 'Бойєр-Мур', so: 'Shift-Or' };
 
 /* quiz block: items [{q, o:[options], a: right index, e: why}] -> buttons, verdict in words, progress dots */
 function quizBind(sel, scoreSel, items) {
