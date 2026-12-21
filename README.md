@@ -56,6 +56,10 @@ The UI labels are in Ukrainian for now; English UI is on the [roadmap](ROADMAP.m
 
 ## Contributing
 
+`npm install` turns on the git hooks in `.githooks/`: every commit formats the staged files with
+Prettier and lints them with ESLint. A clone that has its own hooks in `.git/hooks` keeps them:
+the shared hooks call them after their own work.
+
 CI scans the history for secrets (gitleaks), runs ESLint, the Prettier check and the tests on a course made from the template.
 
 To work on the engine alone, keep test courses inside it: `LEARN_CONTENT=. node tools/new.js sample "Sample"` (`courses/` is ignored here).

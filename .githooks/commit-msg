@@ -1,0 +1,4 @@
+#!/bin/sh
+# Nothing to check in the message here; run this clone's own commit-msg hook if it has one.
+own="$(git rev-parse --git-dir)/hooks/commit-msg"
+if [ -x "$own" ]; then exec "$own" "$@"; fi

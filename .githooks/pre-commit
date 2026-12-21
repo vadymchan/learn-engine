@@ -1,0 +1,6 @@
+#!/bin/sh
+# Format and lint the staged files, then run this clone's own pre-commit hook if it has one.
+# core.hooksPath points here (npm install sets it), so .git/hooks would be skipped otherwise.
+npx --no-install lint-staged || exit 1
+own="$(git rev-parse --git-dir)/hooks/pre-commit"
+if [ -x "$own" ]; then exec "$own" "$@"; fi

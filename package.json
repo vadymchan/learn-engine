@@ -6,6 +6,7 @@
   "license": "MIT",
   "repository": "github:vadymchan/learn-engine",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "serve": "node serve.js",
     "build": "node tools/build.js",
     "test": "node tools/test_dom.js",
@@ -23,7 +24,12 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "jsdom": "^26.0.0",
+    "lint-staged": "^17.7.1",
     "playwright": "^1.65.2",
     "prettier": "^3.10.3"
+  },
+  "lint-staged": {
+    "*.{js,json,md,html,css,yml}": "prettier --write",
+    "*.js": "eslint"
   }
 }

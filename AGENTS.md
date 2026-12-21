@@ -19,6 +19,8 @@ To write or change a course, read in this order:
 Rules for changes to the engine itself:
 
 - The engine knows nothing about a person: no names, emails, local paths, employers, course names.
+- Commits format and lint the staged files on their own (`.githooks/`, turned on by `npm install`);
+  never bypass them with `--no-verify`.
 - `npm run lint` and `npm run format:check` pass (`npm run format` fixes formatting). A name declared at the top of a `shell/` file is a global for lessons;
   `eslint.config.js` collects those names, so a typo is still an error.
 - Run `node tools/test_dom.js <slug>` and `node tools/shoot.js <slug>` on at least one course
