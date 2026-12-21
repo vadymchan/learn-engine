@@ -36,7 +36,7 @@ function courses() {
       ...JSON.parse(fs.readFileSync(path.join(d, s, 'course.json'), 'utf8')),
     }));
 }
-const AREA = { university: 'Університет', work: 'Робота', self: 'Для себе' };
+const AREA = { university: 'University', work: 'Work', self: 'Personal' };
 function list() {
   const cs = courses().map((c) => ({
     ...c,
@@ -50,8 +50,8 @@ function list() {
     k++;
     return `<a class="card" href="/c/${esc(c.slug)}/" data-slug="${esc(c.slug)}" data-color="${esc((c.icon && c.icon.color) || '#888')}" data-n="${c.n}" data-k="${k}">
     <img src="${favicon(c.icon)}" width="36" height="36" alt="">
-    <span class="t"><b>${esc(c.title)}</b><small>${c.n} уроків <span class="pr"></span></small><i class="bar"><i></i></i></span>
-    ${k <= 9 ? `<kbd title="Клавіша ${k}">${k}</kbd>` : ''}</a>`;
+    <span class="t"><b>${esc(c.title)}</b><small>${c.n} ${c.n === 1 ? 'lesson' : 'lessons'} <span class="pr"></span></small><i class="bar"><i></i></i></span>
+    ${k <= 9 ? `<kbd title="Key ${k}">${k}</kbd>` : ''}</a>`;
   };
   const body = areas
     .map(
@@ -67,7 +67,7 @@ function list() {
   return T('home.html')
     .replace('{{ICON}}', () => favicon({ glyph: 'L', color: '#12795a' }))
     .replace('<!-- STYLE -->', () => '<style>\n' + T('home.css') + '</style>')
-    .replace('<!-- COURSES -->', () => body || '<p>Курсів ще немає.</p>');
+    .replace('<!-- COURSES -->', () => body || '<p>No courses yet.</p>');
 }
 function send(res, code, body, type) {
   res.writeHead(code, {

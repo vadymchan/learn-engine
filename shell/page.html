@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,16 +15,18 @@
   </head>
   <body>
     <div class="wrap">
-      <nav class="crumbs" id="crumbs" aria-label="Навігація">
-        <a class="home" href="/" title="Усі курси (g h)"><span class="logo">L</span>Курси</a
+      <nav class="crumbs" id="crumbs" aria-label="Navigation">
+        <a class="home" href="/" title="All courses (g h)"><span class="logo">L</span>Courses</a
         ><span class="sep">›</span>
-        <h1 class="ct"><a href="#l1" title="{{H1}} (на початок курсу, Home)">{{TITLE}}</a></h1>
+        <h1 class="ct">
+          <a href="#l1" title="{{H1}} (to the start of the course, Home)">{{TITLE}}</a>
+        </h1>
         <span class="sep">›</span><span id="crumb-lesson"></span
         ><button
           class="kbtn sbtn"
           id="sopen"
-          title="Пошук у курсі ( / )"
-          aria-label="Пошук у курсі"
+          title="Search in this course ( / )"
+          aria-label="Search in this course"
         >
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
             <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -34,41 +36,52 @@
               stroke-width="1.8"
               stroke-linecap="round"
             /></svg
-          ><span>Пошук</span></button
-        ><button class="kbtn" id="keys" title="Гарячі клавіші (?)" aria-label="Гарячі клавіші">
+          ><span>Search</span></button
+        ><button
+          class="kbtn"
+          id="keys"
+          title="Keyboard shortcuts (?)"
+          aria-label="Keyboard shortcuts"
+        >
           ?
         </button>
       </nav>
-      <div class="keyhelp" id="keyhelp" hidden role="dialog" aria-label="Гарячі клавіші">
+      <div class="keyhelp" id="keyhelp" hidden role="dialog" aria-label="Keyboard shortcuts">
         <div>
-          <h3>Гарячі клавіші</h3>
+          <h3>Keyboard shortcuts</h3>
           <dl>
             <dt><kbd>←</kbd> <kbd>→</kbd></dt>
-            <dd>попередній / наступний урок</dd>
+            <dd>previous / next lesson</dd>
             <dt><kbd>Home</kbd> <kbd>End</kbd></dt>
-            <dd>перший / останній урок</dd>
+            <dd>first / last lesson</dd>
             <dt><kbd>E</kbd></dt>
-            <dd>«Зрозумів»: позначити урок або зняти позначку</dd>
+            <dd>“Got it”: mark the lesson or unmark it</dd>
             <dt><kbd>/</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd></dt>
-            <dd>пошук у цьому курсі</dd>
-            <dt><kbd>g</kbd> потім <kbd>h</kbd></dt>
-            <dd>головний екран</dd>
+            <dd>search in this course</dd>
+            <dt><kbd>g</kbd> then <kbd>h</kbd></dt>
+            <dd>course list</dd>
             <dt><kbd>?</kbd></dt>
-            <dd>ця підказка</dd>
+            <dd>this help</dd>
             <dt><kbd>Esc</kbd></dt>
-            <dd>закрити пошук або підказку</dd>
+            <dd>close search or help</dd>
           </dl>
           <div class="reset">
-            <button id="reset" class="danger">Скинути прогрес курсу</button
+            <button id="reset" class="danger">Reset course progress</button
             ><span id="resetq" hidden
-              >Зняти всі позначки і місце, де зупинився?
-              <button id="reset-yes" class="danger">Так, скинути</button>
-              <button id="reset-no">Ні</button></span
+              >Remove all marks and the place where you stopped?
+              <button id="reset-yes" class="danger">Yes, reset</button>
+              <button id="reset-no">No</button></span
             >
           </div>
         </div>
       </div>
-      <div class="keyhelp search" id="search" hidden role="dialog" aria-label="Пошук у курсі">
+      <div
+        class="keyhelp search"
+        id="search"
+        hidden
+        role="dialog"
+        aria-label="Search in this course"
+      >
         <div>
           <div class="sbar">
             <input
@@ -77,22 +90,22 @@
               inputmode="search"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Пошук у курсі"
-              aria-label="Пошук у курсі"
+              placeholder="Search in this course"
+              aria-label="Search in this course"
             /><button
               type="button"
               id="sexam"
               aria-pressed="false"
-              title="Спершу питання й терміни"
+              title="Questions and terms first"
               hidden
             >
-              Захист</button
-            ><a id="sall" href="/#search">в усіх курсах</a>
+              Exam</button
+            ><a id="sall" href="/#search">in all courses</a>
           </div>
-          <div id="sres" role="listbox" aria-label="Результати"></div>
+          <div id="sres" role="listbox" aria-label="Results"></div>
         </div>
       </div>
-      <div class="pills" id="pills" role="navigation" aria-label="Уроки"></div>
+      <div class="pills" id="pills" role="navigation" aria-label="Lessons"></div>
       <article class="lesson" id="lesson"></article>
     </div>
     <!-- SCRIPT -->

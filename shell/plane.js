@@ -272,8 +272,8 @@ function plane(cv, o = {}) {
 }
 
 /* timeline: play / pause and a scrubber for one animation; onT(eased t, raw t) */
-function timelineHTML(id, play = 'Програти') {
-  return `<div class="ctrl tline"><button id="${id}-play" class="primary" data-play="${esc(play)}">▶ ${esc(play)}</button><input type="range" id="${id}-t" min="0" max="1000" value="0" aria-label="Час анімації"><span class="tlv" id="${id}-tv">0 %</span></div>`;
+function timelineHTML(id, play = 'Play') {
+  return `<div class="ctrl tline"><button id="${id}-play" class="primary" data-play="${esc(play)}">▶ ${esc(play)}</button><input type="range" id="${id}-t" min="0" max="1000" value="0" aria-label="Animation time"><span class="tlv" id="${id}-tv">0 %</span></div>`;
 }
 function bindTimeline(id, onT, o = {}) {
   const r = $('#' + id + '-t'),
@@ -309,7 +309,7 @@ function bindTimeline(id, onT, o = {}) {
     const dur = o.ms || 2000,
       from = +r.value >= 1000 ? 0 : +r.value / 1000;
     let start = null;
-    b.textContent = '❚❚ Пауза';
+    b.textContent = '❚❚ Pause';
     const tick = (ts) => {
       if (start == null) start = ts - from * dur;
       const t = Math.min(1, (ts - start) / dur);
@@ -379,7 +379,7 @@ const tx = (s, display) =>
         displayMode: !!display,
       })
     : s;
-const tn = (v, d = 2) => nf(v, d).replace(',', '{,}').replace('−', '-'); // number for TeX: 1{,}5, -2
+const tn = (v, d = 2) => nf(v, d).replace('−', '-'); // number for TeX: 1.5, -2
 const tnp = (v, d = 2) => (v < -1e-9 ? `(${tn(v, d)})` : tn(v, d)); // negatives in parentheses inside sums
 const tpt = (v, d = 2) => `(${v.map((x) => tn(x, d)).join(String.raw`;\ `)})`; // point (x;\ y)
 const tc = (cls, s) => String.raw`\htmlClass{${cls}}{${s}}`; // coloured part: ci, cj, cv

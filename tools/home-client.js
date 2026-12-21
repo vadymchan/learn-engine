@@ -1,5 +1,5 @@
 // Course list page (served at /home.js by serve.js): progress, keyboard, MiniSearch over courses and lesson text
-// progress = lessons marked "Зрозумів" (<slug>-done); the card opens the last lesson (<slug>-last)
+// progress = lessons marked "Got it" (<slug>-done); the card opens the last lesson (<slug>-last)
 function paintCard(c) {
   const s = c.dataset.slug,
     n = +c.dataset.n;
@@ -12,16 +12,18 @@ function paintCard(c) {
   const k = done.filter((i) => i < n).length,
     pr = c.querySelector('.pr');
   c.querySelector('.bar i').style.width = (n ? (100 * k) / n : 0) + '%';
-  c.querySelector('small').firstChild.textContent = k ? k + ' з ' + n + ' ' : n + ' уроків ';
+  c.querySelector('small').firstChild.textContent = k
+    ? k + ' of ' + n + ' '
+    : n + (n === 1 ? ' lesson ' : ' lessons ');
   c.querySelectorAll('.cont, .rst').forEach((e) => e.remove());
   c.href =
     '/c/' + encodeURIComponent(s) + '/' + (last != null && +last > 0 ? '#l' + (+last + 1) : '');
   if (last != null && +last > 0)
-    pr.insertAdjacentHTML('afterend', '<span class="cont">· урок ' + (+last + 1) + '</span>');
+    pr.insertAdjacentHTML('afterend', '<span class="cont">· lesson ' + (+last + 1) + '</span>');
   if (k || last != null)
     c.querySelector('small').insertAdjacentHTML(
       'beforeend',
-      '<span class="rst"><button type="button" class="r0" title="Скинути прогрес">скинути</button><span class="rq" hidden>скинути? <button type="button" class="ry">так</button> <button type="button" class="rn">ні</button></span></span>',
+      '<span class="rst"><button type="button" class="r0" title="Reset progress">reset</button><span class="rq" hidden>reset? <button type="button" class="ry">yes</button> <button type="button" class="rn">no</button></span></span>',
     );
 }
 document.querySelectorAll('.card').forEach(paintCard);
@@ -74,7 +76,7 @@ const cols = () => {
     j = cards.findIndex((c) => c.offsetTop !== t);
   return Math.max(1, j === -1 ? cards.length : j);
 };
-// apostrophes stay inside a word: "об'єкт" is one term
+// apostrophes stay inside a word: "don't" is one term
 const tokenize = (t) =>
   t
     .toLowerCase()
@@ -161,7 +163,7 @@ function search() {
             ls = hs.filter((x) => x.kind === 'lesson');
           const base = '/c/' + encodeURIComponent(slug) + '/';
           return (
-            `<div class="grp" style="--cc:${escH(color)}"><a class="gh" href="${card ? card.href : base}"><img src="${icon}" width="28" height="28" alt=""><b>${escH(title)}</b><small>${ls.length ? 'знайдено в ' + ls.length + ' ' + (ls.length % 10 === 1 && ls.length % 100 !== 11 ? 'уроці' : 'уроках') : 'збіг у назві'}</small></a>` +
+            `<div class="grp" style="--cc:${escH(color)}"><a class="gh" href="${card ? card.href : base}"><img src="${icon}" width="28" height="28" alt=""><b>${escH(title)}</b><small>${ls.length ? 'found in ' + ls.length + (ls.length === 1 ? ' lesson' : ' lessons') : 'match in the title'}</small></a>` +
             ls
               .map(
                 (x, i) =>
@@ -169,7 +171,7 @@ function search() {
               )
               .join('') +
             (ls.length > 5
-              ? `<button class="more" type="button">ще ${ls.length - 5}</button>`
+              ? `<button class="more" type="button">${ls.length - 5} more</button>`
               : '') +
             '</div>'
           );
@@ -183,7 +185,7 @@ function search() {
       }
     })
     .catch((e) => {
-      res.innerHTML = '<p class="empty">Пошук недоступний: ' + escH(e.message) + '</p>';
+      res.innerHTML = '<p class="empty">Search is unavailable: ' + escH(e.message) + '</p>';
     });
 }
 q.oninput = search;

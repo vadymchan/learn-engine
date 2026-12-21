@@ -13,7 +13,7 @@ course and needed by a second one moves to `shell/`, never copied.
 | `chipsBind(sel, onPick)`                              | preset buttons (`.chips`), one active                                                                                              |
 | `lineChart(cv, o)`, `barChart(cv, o)`, `swatches(ss)` | canvas charts, redrawn on theme change via `redraw`                                                                                |
 | `quizBind(sel, scoreSel, items)`                      | quiz `{q, o, a, e}`, verdict in words, progress dots (see `tools/template/src/l99.js`)                                             |
-| `fmt`, `mm`, `sp`, `esc`, `vis`, `clean`              | numbers with comma, LaTeX numbers, thousand spaces, HTML escape, visible space `·`, input cleanup                                  |
+| `fmt`, `mm`, `sp`, `esc`, `vis`, `clean`              | rounded numbers with a real minus sign, LaTeX numbers, thousand spaces, HTML escape, visible space `·`, input cleanup              |
 | `$`, `$$`, `css(name)`                                | query, query all, CSS variable                                                                                                     |
 
 ## CSS blocks in `shell/page.css` (markup in lesson HTML)

@@ -41,7 +41,7 @@ Update the engine with `git submodule update --remote engine`.
 - Light and dark theme, desktop and mobile layout.
 - Progress stays in the browser (`localStorage`).
 
-The UI labels are in Ukrainian for now; English UI is on the [roadmap](ROADMAP.md).
+The interface is in English. Lessons can be written in any language.
 
 ## Layout
 

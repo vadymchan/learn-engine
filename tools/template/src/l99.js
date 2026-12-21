@@ -3,18 +3,18 @@
    ===================================================================== */
 const QUIZ = [
   {
-    q: 'Питання на застосування?',
-    o: ['Правильна відповідь', 'Хибна відповідь'],
+    q: 'A question on applying the idea?',
+    o: ['Right answer', 'Wrong answer'],
     a: 0,
-    e: 'Чому саме так, одним реченням.',
+    e: 'Why, in one sentence.',
   },
 ];
 L.push({
-  title: 'Перевір себе',
+  title: 'Check yourself',
   ref: '',
-  idea: 'Питання з поясненням після кожної відповіді.',
+  idea: 'Questions with an explanation after every answer.',
   html: String.raw`<div id="l99-quiz"></div><div class="say" id="l99-score"></div>`,
-  remember: ['Не вдалося відповісти: повернись до уроку з цією темою.'],
+  remember: ['Could not answer: go back to the lesson on that topic.'],
   init() {
     quizBind('#l99-quiz', '#l99-score', QUIZ);
   },

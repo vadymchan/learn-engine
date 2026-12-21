@@ -1,11 +1,8 @@
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = (v, d = 3) =>
-  String(Math.round(v * 10 ** d) / 10 ** d)
-    .replace('.', ',')
-    .replace('-', '−');
-const mm = (v, d = 3) => fmt(v, d).replace(',', '{,}');
+const fmt = (v, d = 3) => String(Math.round(v * 10 ** d) / 10 ** d).replace('-', '−');
+const mm = (v, d = 3) => fmt(v, d);
 const sp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -17,14 +14,14 @@ function player(btn, tick) {
       clearInterval(id);
       id = null;
     }
-    btn.textContent = 'Автоплей';
+    btn.textContent = 'Autoplay';
   };
   btn.addEventListener('click', () => {
     if (id) {
       stop();
       return;
     }
-    btn.textContent = 'Стоп';
+    btn.textContent = 'Stop';
     id = setInterval(() => {
       if (!tick()) stop();
     }, 900);
@@ -86,7 +83,7 @@ const bin = (v, m) => v.toString(2).padStart(m, '0');
 /* stepper controls: Back / Step / Autoplay / Reset / range; st = {s}, max() */
 const AUTOPLAY = false;
 function stepperHTML(id) {
-  return `<div class="ctrl"><button id="${id}-back">Назад</button><button id="${id}-next" class="primary">Крок</button>${AUTOPLAY ? `<button id="${id}-play">Автоплей</button>` : ''}<button id="${id}-reset">Скинути</button><input type="range" id="${id}-range" min="0" max="0" value="0" aria-label="Крок"><span class="mono" id="${id}-lab"></span></div>`;
+  return `<div class="ctrl"><button id="${id}-back">Back</button><button id="${id}-next" class="primary">Step</button>${AUTOPLAY ? `<button id="${id}-play">Autoplay</button>` : ''}<button id="${id}-reset">Reset</button><input type="range" id="${id}-range" min="0" max="0" value="0" aria-label="Step"><span class="mono" id="${id}-lab"></span></div>`;
 }
 function bindStepper(id, st, max, draw) {
   const set = (v) => {
@@ -260,7 +257,7 @@ function quizBind(sel, scoreSel, items) {
     const n = done.filter((v) => v != null).length,
       ok = items.filter((x, i) => done[i] === x.a).length;
     $(scoreSel).innerHTML =
-      `<div class="prog">${items.map((x, i) => `<i class="${done[i] == null ? '' : done[i] === x.a ? 'on' : 'bad'}"></i>`).join('')}</div>Відповіді: ${n} з ${items.length}, правильних ${ok}.`;
+      `<div class="prog">${items.map((x, i) => `<i class="${done[i] == null ? '' : done[i] === x.a ? 'on' : 'bad'}"></i>`).join('')}</div>Answered: ${n} of ${items.length}, correct: ${ok}.`;
   };
   $$('.qbox', root).forEach((box) => {
     const i = +box.dataset.i,
@@ -277,7 +274,7 @@ function quizBind(sel, scoreSel, items) {
           });
           const s = $('.say', box);
           s.hidden = false;
-          s.innerHTML = (j === x.a ? '<b>Правильно.</b> ' : '<b>Неправильно.</b> ') + esc(x.e);
+          s.innerHTML = (j === x.a ? '<b>Correct.</b> ' : '<b>Wrong.</b> ') + esc(x.e);
           upd();
         }),
     );

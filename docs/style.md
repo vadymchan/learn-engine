@@ -3,8 +3,7 @@
 The reader is a novice who must be able to retell the topic aloud after the course. When reader
 feedback turns out to be a general rule, add it here so every next course gets it.
 
-Box names below: "main idea" is `.idea`, "remember" is `.rem` (the shell labels them in the course
-language).
+Box names below: "main idea" is `.idea`, "remember" is `.rem`.
 
 ## Picture first
 

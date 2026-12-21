@@ -3,21 +3,21 @@
    ===================================================================== */
 const s1 = { s: 0 };
 L.push({
-  title: 'Перший урок',
-  ref: 'джерело: розділ ...',
-  idea: 'Одне речення: що читач винесе з уроку.',
+  title: 'First lesson',
+  ref: 'source: chapter ...',
+  idea: 'One sentence: what the reader takes away from the lesson.',
   html: String.raw`
-  <h3>Що на картинці</h3>
-  <p>Одне коротке речення перед малюнком.</p>
+  <h3>What the picture shows</h3>
+  <p>One short sentence before the picture.</p>
   <div class="fig" id="l1-fig"></div>
-  <div class="lgd"><span><b>термін</b></span><span>що це, одним рядком, з числом.</span></div>
-  <h3>Спробуй сам</h3>
+  <div class="lgd"><span><b>term</b></span><span>what it is, in one line, with a number.</span></div>
+  <h3>Try it</h3>
   ${stepperHTML('l1')}
   <div class="say" id="l1-say"></div>`,
-  remember: ["Перша думка, яку треба запам'ятати."],
+  remember: ['The first thing to remember.'],
   init() {
-    const t = 'шапка лапка',
-      p = 'лапка',
+    const t = 'abracadabra',
+      p = 'cad',
       max = t.length - p.length;
     bindStepper(
       'l1',
@@ -32,7 +32,7 @@ L.push({
           i,
           [...p].map((c, k) => (t[i + k] === c ? 'ok' : 'bad')),
         );
-        $('#l1-say').innerHTML = `Позиція ${i}: ${ok ? '<b>збіг</b>' : 'не збіг'}.`;
+        $('#l1-say').innerHTML = `Position ${i}: ${ok ? '<b>match</b>' : 'no match'}.`;
       },
     );
   },

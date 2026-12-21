@@ -217,7 +217,7 @@ function space3d(cv, o = {}) {
     }
     ctx.fillStyle = c.mu;
     ctx.font = '12px ' + css('--font-body');
-    ctx.fillText('тягни мишкою, щоб повернути', 10, h - 12);
+    ctx.fillText('drag to turn the view', 10, h - 12);
   };
   let drag = null;
   cv.classList.add('plane', 'canGrab');

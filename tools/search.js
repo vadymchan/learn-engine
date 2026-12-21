@@ -1,4 +1,4 @@
-// Search documents for the course list: one per course and one per lesson (title, "Головне", text, "Запам'ятай").
+// Search documents for the course list: one per course and one per lesson (title, main idea, text, "Remember" box).
 // Lesson text is taken from the built page: the course script runs in jsdom and L[] is read, so ${...} parts are real text.
 // Cached per course by the newest mtime of its files and shell/; serve.js answers /search.json with docs().
 const fs = require('fs'),

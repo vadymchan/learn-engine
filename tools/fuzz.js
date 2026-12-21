@@ -7,7 +7,7 @@ function fuzz(w, d) {
   for (let round = 0; round < 3; round++) {
     for (const b of [...root.querySelectorAll('button')]) {
       if (b.disabled || !b.isConnected) continue;
-      const times = /крок|далі|▶|next/i.test(b.textContent) ? 60 : 1;
+      const times = /(^|-)(next|play)$/.test(b.id) ? 60 : 1;
       for (let k = 0; k < times; k++) {
         if (!b.isConnected) break;
         b.click();
@@ -34,7 +34,7 @@ function fuzz(w, d) {
         }
       } else if (el.type === 'text') {
         const o = el.value;
-        for (const v of ['', 'а', 'абвгд', o, 'х'.repeat(40), 'ЯЯЯ 123']) {
+        for (const v of ['', 'é', 'Ωμέγα', o, 'x'.repeat(40), 'ÄÖÜ 123']) {
           el.value = v;
           ev(el, 'input');
           ev(el, 'change');

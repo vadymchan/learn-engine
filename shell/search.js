@@ -1,5 +1,5 @@
 /* =====================================================================
-   search inside one course: lessons, sections (h3), terms (.lgd), questions (details), "Запам'ятай"
+   search inside one course: lessons, sections (h3), terms (.lgd), questions (details), "Remember" boxes
    ===================================================================== */
 const CourseSearch = (() => {
   // readable text from LaTeX: L_{95} -> L95, \le -> ≤, other commands, braces and $ dropped (tools/search.js uses it too)
@@ -40,7 +40,7 @@ const CourseSearch = (() => {
         .replace(/[’ʼ`]/g, "'")
         .match(/[\p{L}\p{N}']+(?:[,.]\d+)*/gu) || []
     )
-      .map((w) => w.replace(/^'+|'+$/g, '').replace('.', ','))
+      .map((w) => w.replace(/^'+|'+$/g, ''))
       .filter(Boolean);
   // the same marks on the indexed copy and on the shown lesson, so a result knows its place
   function tag(root) {
@@ -75,7 +75,7 @@ const CourseSearch = (() => {
           add({
             lesson: i,
             f: e.dataset.f,
-            kind: e.dataset.kind || (e.closest('.qa') || /\?$/.test(words(s)) ? 'питання' : ''),
+            kind: e.dataset.kind || (e.closest('.qa') || /\?$/.test(words(s)) ? 'question' : ''),
             title: words(s),
             text: words(e),
           });
@@ -86,7 +86,7 @@ const CourseSearch = (() => {
           add({
             lesson: i,
             f: e.dataset.f,
-            kind: 'термін',
+            kind: 'term',
             gloss: !!e.closest('.gloss'),
             title: clean(e.textContent),
             text: words(s),
@@ -108,7 +108,7 @@ const CourseSearch = (() => {
         lesson: i,
         f: 'rem',
         kind: '',
-        title: "Запам'ятай",
+        title: 'Remember',
         text: (l.remember || []).map(strip).join(' '),
       });
     });
@@ -123,10 +123,10 @@ const CourseSearch = (() => {
   let exam = false,
     key = '',
     hasGloss = false;
-  const first = (d) => d.kind === 'питання' || (d.kind === 'термін' && (d.gloss || !hasGloss));
+  const first = (d) => d.kind === 'question' || (d.kind === 'term' && (d.gloss || !hasGloss));
   // words of a spoken question that carry no topic
   const STOP = new Set(
-    'а але в ви вас ваш ваша ваші ваше вам для до є з за і й із на не об по при про та те ти то тут у це цей ця ці чи чим чого чому що щоб як яка яке який які якщо таке такий така саме можна треба буде були було бути'.split(
+    'a an and are as at be but by can do does for from how in is it its of on or that the this to was what when where which who why will with you your'.split(
       ' ',
     ),
   );
@@ -160,7 +160,7 @@ const CourseSearch = (() => {
     if (!w)
       return (
         exam
-          ? all.filter(first).sort((a, b) => (a.kind === 'термін') - (b.kind === 'термін'))
+          ? all.filter(first).sort((a, b) => (a.kind === 'term') - (b.kind === 'term'))
           : all.filter((d) => !d.kind && !d.f)
       ).map((d) => ({ ...d, terms: [] })); // empty query: the list of lessons, or of questions and terms
     const opt = {
@@ -203,7 +203,7 @@ const CourseSearch = (() => {
   function paint() {
     const w = $q().value.trim();
     if (typeof MiniSearch === 'undefined') {
-      $r().innerHTML = '<p class="snone">Пошук недоступний: не завантажився MiniSearch.</p>';
+      $r().innerHTML = '<p class="snone">Search is unavailable: MiniSearch did not load.</p>';
       return;
     }
     if (!ms) {
@@ -211,7 +211,7 @@ const CourseSearch = (() => {
       ms = new MiniSearch({ fields: ['title', 'text'], storeFields: ['lesson'], tokenize });
       ms.addAll(all);
       hasGloss = all.some((d) => d.gloss);
-      $('#sexam').hidden = !all.some((d) => d.kind === 'питання');
+      $('#sexam').hidden = !all.some((d) => d.kind === 'question');
     }
     hits = find(w);
     $r().innerHTML =
@@ -220,7 +220,7 @@ const CourseSearch = (() => {
           (d, i) =>
             `<button type="button" class="shit" role="option" data-i="${i}"><span class="n">${d.lesson + 1}</span><span class="b"><b>${hl(d.title, d.terms)}</b>${d.kind ? `<i>${d.kind}</i>` : ''}${w ? (d.kind ? `<span class="s full">${hl(d.text, d.terms)}</span>` : `<span class="s">${cut(d.text, d.terms, 150)}</span>`) : ''}</span></button>`,
         )
-        .join('') || '<p class="snone">Нічого не знайдено.</p>';
+        .join('') || '<p class="snone">Nothing found.</p>';
     $r().scrollTop = 0;
     pick(0);
   }
@@ -263,7 +263,7 @@ const CourseSearch = (() => {
     const b = $('#sexam'),
       show = () => {
         b.setAttribute('aria-pressed', exam);
-        $q().placeholder = exam ? 'Ключове слово з питання' : 'Пошук у курсі';
+        $q().placeholder = exam ? 'A keyword from the question' : 'Search in this course';
       };
     try {
       exam = localStorage.getItem(key) === '1';
