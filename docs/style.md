@@ -28,10 +28,10 @@ language).
   give the short version here, the details there.
 - Size the explanation by importance and difficulty:
 
-  | Term | What it gets |
-  | --- | --- |
-  | passing name, not needed later | drop it, or gloss it in 2-5 plain words |
-  | needed, simple | one `.lgd` line with a concrete example |
+  | Term                                  | What it gets                                                   |
+  | ------------------------------------- | -------------------------------------------------------------- |
+  | passing name, not needed later        | drop it, or gloss it in 2-5 plain words                        |
+  | needed, simple                        | one `.lgd` line with a concrete example                        |
   | the lesson rests on it, or it is hard | its own block: plain sentence, 3-4 captioned pictures, numbers |
 
 - Start with what it is in everyday words ("an anchor is a box template"), then how it works, then

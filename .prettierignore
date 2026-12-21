@@ -1,0 +1,7 @@
+node_modules/
+courses/
+shots/
+**/dist/
+package-lock.json
+# template with {{PLACEHOLDERS}} inside <style> and <script>
+shell/head.html

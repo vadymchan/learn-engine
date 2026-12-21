@@ -20,6 +20,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lint
+      - run: npm run format:check
       - run: npx playwright install --with-deps chromium
       - name: Course from the template
         run: node tools/new.js sample "Sample course" self

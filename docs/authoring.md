@@ -23,13 +23,13 @@ node engine/tools/new.js <slug> "<title>" [area]
 
 creates `courses/<slug>/` from `tools/template/`. Fill `course.json`:
 
-| Field | Meaning |
-| --- | --- |
-| `title`, `h1` | tab title and page heading |
-| `area` | group on the course list (any word; `university`, `work`, `self` have built-in labels) |
-| `source` | link or path to the main source |
-| `pre` | data or code files the lessons show |
-| `icon` | `{ glyph, color }` for the tab: 1-2 symbols, a colour no other course uses |
+| Field         | Meaning                                                                                |
+| ------------- | -------------------------------------------------------------------------------------- |
+| `title`, `h1` | tab title and page heading                                                             |
+| `area`        | group on the course list (any word; `university`, `work`, `self` have built-in labels) |
+| `source`      | link or path to the main source                                                        |
+| `pre`         | data or code files the lessons show                                                    |
+| `icon`        | `{ glyph, color }` for the tab: 1-2 symbols, a colour no other course uses             |
 
 Lessons are `src/lNN.js`, each `L.push({ title, idea, html, remember, ref, init, redraw })`. The
 last lesson is the quiz (`quizBind`).
@@ -46,8 +46,7 @@ Follow [style.md](style.md), build from the blocks in [blocks.md](blocks.md). La
    explained at or before its first use (style.md, "New terms").
 2. `node engine/tools/test_dom.js <slug> [1,3]`: syntax, every formula, every control clicked and
    typed into. Add hooks in `courses/<slug>/interact.js` for lesson-specific controls.
-3. `node engine/tools/shoot.js <slug> [1,3]`: real Chrome via localhost, desktop 1280 and mobile
-   390. Reports text cut by its box, boxes out of the page, JS and KaTeX errors; saves
+3. `node engine/tools/shoot.js <slug> [1,3]`: real Chrome via localhost, desktop 1280 and mobile 390. Reports text cut by its box, boxes out of the page, JS and KaTeX errors; saves
    `shots/<slug>/`.
 4. Look at the screenshots of every new or changed lesson. Never claim a look that was not taken.
 

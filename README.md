@@ -24,14 +24,14 @@ Update the engine with `git submodule update --remote engine`.
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `node engine/tools/new.js <slug> "<title>" [area]` | new course from the template |
-| `node engine/tools/server.js [start\|stop\|status\|restart]` | one detached local server on port 4321 |
-| `node engine/tools/build.js <slug> [--cdn]` | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file |
-| `node engine/tools/test_dom.js <slug> [1,3]` | jsdom check: every formula renders, every control is clicked and typed into |
-| `npm --prefix engine run lint` | ESLint on the engine: errors only, no style rules |
-| `node engine/tools/shoot.js <slug> [1,3]` | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |
+| Command                                                      | What it does                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `node engine/tools/new.js <slug> "<title>" [area]`           | new course from the template                                                                |
+| `node engine/tools/server.js [start\|stop\|status\|restart]` | one detached local server on port 4321                                                      |
+| `node engine/tools/build.js <slug> [--cdn]`                  | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file                     |
+| `node engine/tools/test_dom.js <slug> [1,3]`                 | jsdom check: every formula renders, every control is clicked and typed into                 |
+| `npm --prefix engine run lint`                               | ESLint on the engine: errors only, no style rules                                           |
+| `node engine/tools/shoot.js <slug> [1,3]`                    | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |
 
 ## What a course page has
 
@@ -44,11 +44,11 @@ The UI labels are in Ukrainian for now; English UI is on the [roadmap](ROADMAP.m
 
 ## Layout
 
-| Path | What |
-| --- | --- |
+| Path     | What                                                                                     |
+| -------- | ---------------------------------------------------------------------------------------- |
 | `shell/` | the page shared by every course: theme and CSS, helpers and picture blocks, router, quiz |
-| `tools/` | server, builder, scaffolder, tests |
-| `docs/` | how to write a course |
+| `tools/` | server, builder, scaffolder, tests                                                       |
+| `docs/`  | how to write a course                                                                    |
 
 `LEARN_CONTENT` points the engine at another content folder; by default it uses the parent of
 `engine/`.
