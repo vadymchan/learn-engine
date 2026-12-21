@@ -1,29 +1,33 @@
+import { PC, tc, tn, vadd, vdot, vlen, vsc } from './plane.js';
+import { css, sizeCanvas } from './common.js';
+
 /* =====================================================================
    space3d.js: small 3D scene on a 2D canvas, drawn with the same matrices
    the course teaches. y is up, x right, z towards the viewer (right-handed).
    Drag the background to turn the view. 3x3 matrix = columns [î, ĵ, k̂].
    ===================================================================== */
-const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-const mul3 = (M, v) => [
+export const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+export const mul3 = (M, v) => [
   M[0] * v[0] + M[3] * v[1] + M[6] * v[2],
   M[1] * v[0] + M[4] * v[1] + M[7] * v[2],
   M[2] * v[0] + M[5] * v[1] + M[8] * v[2],
 ];
-const mm3 = (B, A) => [
+export const mm3 = (B, A) => [
   ...mul3(B, A.slice(0, 3)),
   ...mul3(B, A.slice(3, 6)),
   ...mul3(B, A.slice(6, 9)),
 ];
-const det3 = (M) =>
+export const det3 = (M) =>
   M[0] * (M[4] * M[8] - M[7] * M[5]) -
   M[3] * (M[1] * M[8] - M[7] * M[2]) +
   M[6] * (M[1] * M[5] - M[4] * M[2]);
-const cross3 = (a, b) => [
+export const cross3 = (a, b) => [
   a[1] * b[2] - a[2] * b[1],
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
-const rot3 = (axis, deg) => {
+
+export const rot3 = (axis, deg) => {
   const r = (deg * Math.PI) / 180,
     c = Math.cos(r),
     s = Math.sin(r);
@@ -32,15 +36,16 @@ const rot3 = (axis, deg) => {
   if (axis === 'y') return [c, 0, -s, 0, 1, 0, s, 0, c];
   return [c, s, 0, -s, c, 0, 0, 0, 1];
 };
-const tmat3 = (M) =>
+
+export const tmat3 = (M) =>
   String.raw`\begin{pmatrix} ${[0, 1, 2].map((r) => [0, 1, 2].map((k) => tc(['ci', 'cj', 'ck'][k], tn(M[k * 3 + r]))).join(' & ')).join(String.raw` \\ `)} \end{pmatrix}`;
-const TK = String.raw`\hat k`;
+export const TK = String.raw`\hat k`;
 
 /* space3d(canvas, {h, scale, yaw, pitch, grid, cube}) -> S
    S.M: 3x3 matrix applied to the grid and cube. S.scene(): items in world units:
    {t:'arrow', a?, b, c, lab, w, dash, o}, {t:'line', a, b, ...}, {t:'poly', pts, c, alpha}, {t:'dot', p, c, r, lab}
    S.mirror = true draws z flipped (what a left-handed system looks like). */
-function space3d(cv, o = {}) {
+export function space3d(cv, o = {}) {
   const S = {
     M: I3.slice(),
     h: o.h || 380,
@@ -158,10 +163,9 @@ function space3d(cv, o = {}) {
       return pts.reduce((s, p) => s + S.proj(p)[2], 0) / pts.length;
     };
 
-    items.forEach((it) => {
-      it.z = depth(it);
-    });
-    items.sort((p, q) => p.z - q.z); // far first
+    const z = new Map(items.map((it) => [it, depth(it)]));
+
+    items.sort((p, q) => z.get(p) - z.get(q)); // far first
     ctx.font = '13px ' + css('--font-mono');
     ctx.textBaseline = 'middle';
 
@@ -271,21 +275,24 @@ function space3d(cv, o = {}) {
 }
 
 /* 4x4 matrices for the pipeline lessons: 16 numbers, column after column (glm layout), M[c*4 + r] */
-const I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-const mul4 = (M, v) =>
+export const I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+export const mul4 = (M, v) =>
   [0, 1, 2, 3].map((r) => M[r] * v[0] + M[4 + r] * v[1] + M[8 + r] * v[2] + M[12 + r] * v[3]);
-const mm4 = (B, A) => [0, 1, 2, 3].flatMap((c) => mul4(B, A.slice(c * 4, c * 4 + 4)));
-const tr4 = (M) => [0, 1, 2, 3].flatMap((c) => [0, 1, 2, 3].map((r) => M[r * 4 + c]));
-const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
-const S4 = (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
-const R4 = (axis, deg) => {
+export const mm4 = (B, A) => [0, 1, 2, 3].flatMap((c) => mul4(B, A.slice(c * 4, c * 4 + 4)));
+export const tr4 = (M) => [0, 1, 2, 3].flatMap((c) => [0, 1, 2, 3].map((r) => M[r * 4 + c]));
+export const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+export const S4 = (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
+
+export const R4 = (axis, deg) => {
   const R = rot3(axis, deg);
 
   return [R[0], R[1], R[2], 0, R[3], R[4], R[5], 0, R[6], R[7], R[8], 0, 0, 0, 0, 1];
 };
-const vnorm = (v) => vsc(v, 1 / (vlen(v) || 1));
+
+export const vnorm = (v) => vsc(v, 1 / (vlen(v) || 1));
+
 // camera looking from eye at target: view matrix V (world -> view), the inverse of the camera's own matrix
-const lookAt4 = (eye, target, up = [0, 1, 0]) => {
+export const lookAt4 = (eye, target, up = [0, 1, 0]) => {
   const f = vnorm(vadd(target, vsc(eye, -1))),
     r = vnorm(cross3(f, up)),
     u = cross3(r, f);
@@ -309,8 +316,9 @@ const lookAt4 = (eye, target, up = [0, 1, 0]) => {
     1,
   ];
 };
+
 // OpenGL perspective: fovy in degrees, NDC z in [-1, 1], w_clip = -z_view
-const persp4 = (fovy, aspect, n, f) => {
+export const persp4 = (fovy, aspect, n, f) => {
   const t = 1 / Math.tan((fovy * Math.PI) / 360);
 
   return [
@@ -332,7 +340,8 @@ const persp4 = (fovy, aspect, n, f) => {
     0,
   ];
 };
-const ortho4 = (l, r, b, t, n, f) => [
+
+export const ortho4 = (l, r, b, t, n, f) => [
   2 / (r - l),
   0,
   0,
@@ -350,5 +359,5 @@ const ortho4 = (l, r, b, t, n, f) => [
   -(f + n) / (f - n),
   1,
 ];
-const tmat4 = (M, d = 2) =>
+export const tmat4 = (M, d = 2) =>
   String.raw`\begin{pmatrix} ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => tn(M[c * 4 + r], d)).join(' & ')).join(String.raw` \\ `)} \end{pmatrix}`;

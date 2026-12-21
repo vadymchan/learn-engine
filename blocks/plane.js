@@ -1,28 +1,32 @@
+import { $, css, esc, fmt, sizeCanvas, timers } from './common.js';
+
 /* =====================================================================
    plane.js: 2D coordinate plane in the 3Blue1Brown style.
    A 2x2 matrix carries the grid along; vectors, dots, polygons on top;
    draggable handles; timeline (play / scrub) and tweens for smooth steps.
    Matrix format everywhere: columns [ix, iy, jx, jy] = where î and ĵ land.
    ===================================================================== */
-const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
-const lerp = (a, b, t) => a + (b - a) * t;
-const vlerp = (A, B, t) => A.map((x, k) => lerp(x, B[k], t));
-const I2 = [1, 0, 0, 1];
-const mul2 = (M, v) => [M[0] * v[0] + M[2] * v[1], M[1] * v[0] + M[3] * v[1]];
-const mm2 = (B, A) => [...mul2(B, [A[0], A[1]]), ...mul2(B, [A[2], A[3]])]; // B·A: first A, then B
-const det2 = (M) => M[0] * M[3] - M[2] * M[1];
-const vlen = (v) => Math.hypot(...v);
-const vdot = (a, b) => a.reduce((s, x, k) => s + x * b[k], 0);
-const vadd = (a, b) => a.map((x, k) => x + b[k]);
-const vsc = (a, s) => a.map((x) => x * s);
-const rot2 = (deg) => {
+export const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const vlerp = (A, B, t) => A.map((x, k) => lerp(x, B[k], t));
+export const I2 = [1, 0, 0, 1];
+export const mul2 = (M, v) => [M[0] * v[0] + M[2] * v[1], M[1] * v[0] + M[3] * v[1]];
+export const mm2 = (B, A) => [...mul2(B, [A[0], A[1]]), ...mul2(B, [A[2], A[3]])]; // B·A: first A, then B
+export const det2 = (M) => M[0] * M[3] - M[2] * M[1];
+export const vlen = (v) => Math.hypot(...v);
+export const vdot = (a, b) => a.reduce((s, x, k) => s + x * b[k], 0);
+export const vadd = (a, b) => a.map((x, k) => x + b[k]);
+export const vsc = (a, s) => a.map((x) => x * s);
+
+export const rot2 = (deg) => {
   const r = (deg * Math.PI) / 180,
     c = Math.cos(r),
     s = Math.sin(r);
 
   return [c, s, -s, c];
 };
-const PC = () => ({
+
+export const PC = () => ({
   i: css('--ivec'),
   j: css('--jvec'),
   k: css('--kvec'),
@@ -36,15 +40,15 @@ const PC = () => ({
   bg: css('--panel'),
   grid: css('--accent'),
 });
-const nf = (v, d = 2) => fmt(Math.abs(v) < 1e-9 ? 0 : v, d);
-const np = (v, d = 2) => (v < -1e-9 ? `(${nf(v, d)})` : nf(v, d)); // number in a sum: negatives in parentheses
+export const nf = (v, d = 2) => fmt(Math.abs(v) < 1e-9 ? 0 : v, d);
+export const np = (v, d = 2) => (v < -1e-9 ? `(${nf(v, d)})` : nf(v, d)); // number in a sum: negatives in parentheses
 
 /* plane(canvas, {h, unit, center, snap, grid, ghost}) -> P
    P.M: matrix that carries the grid (I2 = plain grid). P.scene(): items to draw, in world units.
    Items: {t:'arrow', a?, b, c, lab, w, dash}, {t:'line', a, b, c, w, dash}, {t:'poly', pts, c, fill},
           {t:'dot', p, c, r, lab}, {t:'circle', p, r, c, dash}, {t:'text', p, s, c, dx, dy}
    P.handles: [{id, p, c}]; P.onDrag(id, [x, y]) gets the snapped world position. */
-function plane(cv, o = {}) {
+export function plane(cv, o = {}) {
   const P = {
     M: I2.slice(),
     unit: o.unit || 48,
@@ -317,11 +321,11 @@ function plane(cv, o = {}) {
 }
 
 /* timeline: play / pause and a scrubber for one animation; onT(eased t, raw t) */
-function timelineHTML(id, play = 'Play') {
+export function timelineHTML(id, play = 'Play') {
   return `<div class="ctrl tline"><button id="${id}-play" class="primary" data-play="${esc(play)}">▶ ${esc(play)}</button><input type="range" id="${id}-t" min="0" max="1000" value="0" aria-label="Animation time"><span class="tlv" id="${id}-tv">0 %</span></div>`;
 }
 
-function bindTimeline(id, onT, o = {}) {
+export function bindTimeline(id, onT, o = {}) {
   const r = $('#' + id + '-t'),
     b = $('#' + id + '-play'),
     lab = b.dataset.play;
@@ -388,7 +392,7 @@ function bindTimeline(id, onT, o = {}) {
 }
 
 /* tween: smooth transition for a step button; returns cancel */
-function tween(ms, onT, done) {
+export function tween(ms, onT, done) {
   let raf = null,
     start = null;
   const tick = (ts) => {
@@ -416,18 +420,18 @@ function tween(ms, onT, done) {
 }
 
 /* 2x2 matrix as HTML: first column î (green), second ĵ (red) */
-function matHTML(M, d = 2) {
+export function matHTML(M, d = 2) {
   return `<span class="mat"><span class="mc ci">${nf(M[0], d)}<br>${nf(M[1], d)}</span><span class="mc cj">${nf(M[2], d)}<br>${nf(M[3], d)}</span></span>`;
 }
 
-const vecHTML = (v, cls = 'cv', d = 2) =>
+export const vecHTML = (v, cls = 'cv', d = 2) =>
   `<span class="mat"><span class="mc ${cls}">${v.map((x) => nf(x, d)).join('<br>')}</span></span>`;
-const pt = (v, d = 2) => `(${v.map((x) => nf(x, d)).join('; ')})`;
+export const pt = (v, d = 2) => `(${v.map((x) => nf(x, d)).join('; ')})`;
 /* slider with its current value next to it: a slider without a number is unreadable */
-const sliderHTML = (id, label, min, max, step, value) =>
+export const sliderHTML = (id, label, min, max, step, value) =>
   `<label for="${id}">${esc(label)}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"><output class="tlv sv" id="${id}-v">${esc(label)} = ${nf(+value)}</output>`;
 
-function bindSlider(id, label, fn) {
+export function bindSlider(id, label, fn) {
   const el = $('#' + id),
     out = $('#' + id + '-v');
   const upd = () => {
@@ -440,7 +444,7 @@ function bindSlider(id, label, fn) {
 }
 
 /* inline LaTeX for text that changes with the picture: rendered at once, no auto-render pass */
-const tx = (s, display) =>
+export const tx = (s, display) =>
   window.katex
     ? katex.renderToString(s, {
         throwOnError: false,
@@ -449,14 +453,14 @@ const tx = (s, display) =>
         displayMode: !!display,
       })
     : s;
-const tn = (v, d = 2) => nf(v, d).replace('−', '-'); // number for TeX: 1.5, -2
-const tnp = (v, d = 2) => (v < -1e-9 ? `(${tn(v, d)})` : tn(v, d)); // negatives in parentheses inside sums
-const tpt = (v, d = 2) => `(${v.map((x) => tn(x, d)).join(String.raw`;\ `)})`; // point (x;\ y)
-const tc = (cls, s) => String.raw`\htmlClass{${cls}}{${s}}`; // coloured part: ci, cj, cv
-const TI = String.raw`\hat\imath`,
+export const tn = (v, d = 2) => nf(v, d).replace('−', '-'); // number for TeX: 1.5, -2
+export const tnp = (v, d = 2) => (v < -1e-9 ? `(${tn(v, d)})` : tn(v, d)); // negatives in parentheses inside sums
+export const tpt = (v, d = 2) => `(${v.map((x) => tn(x, d)).join(String.raw`;\ `)})`; // point (x;\ y)
+export const tc = (cls, s) => String.raw`\htmlClass{${cls}}{${s}}`; // coloured part: ci, cj, cv
+export const TI = String.raw`\hat\imath`,
   TJ = String.raw`\hat\jmath`;
 /* the same matrix and column vector as TeX: î column green, ĵ column red */
-const tmat = (M) =>
+export const tmat = (M) =>
   String.raw`\begin{pmatrix} ${tc('ci', tn(M[0]))} & ${tc('cj', tn(M[2]))} \\ ${tc('ci', tn(M[1]))} & ${tc('cj', tn(M[3]))} \end{pmatrix}`;
-const tvec = (v, cls) =>
+export const tvec = (v, cls) =>
   String.raw`\begin{pmatrix} ${v.map((x) => (cls ? tc(cls, tn(x)) : tn(x))).join(String.raw` \\ `)} \end{pmatrix}`;

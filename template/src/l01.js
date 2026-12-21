@@ -1,9 +1,11 @@
+import { $, bindStepper, stepperHTML, tape } from 'learn';
+
 /* =====================================================================
    1. Example lesson: replace. Pattern: one short sentence -> picture -> terms (.lgd) -> try it -> remember.
    ===================================================================== */
 const s1 = { s: 0 };
 
-L.push({
+export default {
   title: 'First lesson',
   ref: 'source: chapter ...',
   idea: 'One sentence: what the reader takes away from the lesson.',
@@ -39,4 +41,4 @@ L.push({
       },
     );
   },
-});
+};

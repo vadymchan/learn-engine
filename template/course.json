@@ -5,6 +5,8 @@
   "source": "",
   "artifact": "",
   "artifact_slug": "",
-  "icon": { "glyph": "?", "color": "#b86b00" },
-  "pre": []
+  "icon": {
+    "glyph": "?",
+    "color": "#b86b00"
+  }
 }

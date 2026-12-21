@@ -1,24 +1,28 @@
 // Renders every lesson of a course in real Chrome, saves screenshots and reports layout problems.
-// Usage: node tools/shoot.js <slug> [lessons, e.g. 1,3] [--mobile-only|--desktop-only] [--no-png]
+// Usage: node cli/learn.js shoot <slug> [lessons, e.g. 1,3] [--mobile-only|--desktop-only] [--no-png]
 // Output: shots/<slug>/lNN-desktop.png, lNN-mobile.png (full page) and a text report on stdout.
 const fs = require('fs'),
   path = require('path');
 const { chromium } = require('playwright');
-const { start } = require('../serve.js');
+const { start } = require('./serve.js');
 const { CONTENT: ROOT } = require('./paths.js');
 const args = process.argv.slice(2),
   slug = args[0];
 
 if (!slug) {
-  console.log('Usage: node tools/shoot.js <slug> [1,3] [--mobile-only|--desktop-only] [--no-png]');
+  console.log(
+    'Usage: node cli/learn.js shoot <slug> [1,3] [--mobile-only|--desktop-only] [--no-png]',
+  );
   process.exit(1);
 }
 
 const only = args[1] && /^[\d,]+$/.test(args[1]) ? args[1].split(',').map(Number) : null;
-const sizes = [
+/** @type {[string, number, number][]} */
+const SIZES = [
   ['desktop', 1280, 900],
   ['mobile', 390, 844],
-].filter(
+];
+const sizes = SIZES.filter(
   ([n]) =>
     !(args.includes('--mobile-only') && n === 'desktop') &&
     !(args.includes('--desktop-only') && n === 'mobile'),
@@ -114,7 +118,7 @@ function audit() {
       page.on('pageerror', (e) => errs.push(e.message));
       page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
       await page.goto(`http://localhost:${port}/c/${slug}/#l1`, { waitUntil: 'networkidle' });
-      count = await page.evaluate(() => L.length);
+      count = await page.evaluate(() => window.Learn.L.length);
 
       for (let i = 1; i <= count; i++) {
         if (only && !only.includes(i)) continue;

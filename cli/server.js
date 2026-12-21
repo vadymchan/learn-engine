@@ -1,5 +1,5 @@
 // One Learn server per machine, started detached so it outlives the shell that started it.
-// Usage: node tools/server.js [start | stop | status | restart] [port]   (default: start 4321)
+// Usage: node cli/learn.js server [start | stop | status | restart] [port]   (default: start 4321)
 // start   - does nothing if a Learn server already answers on the port, else starts one
 // stop    - stops the Learn server on the port (asks it for its pid first)
 // status  - prints whether it runs, its pid and URL
@@ -52,7 +52,7 @@ async function start() {
   }
 
   const out = fs.openSync(LOG, 'a');
-  const child = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(PORT)], {
+  const child = spawn(process.execPath, [path.join(ROOT, 'cli', 'serve.js'), String(PORT)], {
     cwd: ROOT,
     detached: true,
     stdio: ['ignore', out, out],
@@ -116,7 +116,7 @@ async function status() {
     },
   })[cmd] ||
   (() => {
-    console.log('usage: node tools/server.js [start|stop|status|restart] [port]');
+    console.log('usage: node cli/learn.js server [start|stop|status|restart] [port]');
     process.exit(1);
   })
 )();

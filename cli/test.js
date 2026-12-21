@@ -1,4 +1,4 @@
-// Usage: node tools/test_dom.js <slug> [lessons]. Builds the course, then loads the built page in jsdom (local KaTeX instead of CDN), renders every lesson, runs interactions, reports errors
+// Usage: node cli/learn.js test <slug> [lessons]. Builds the course, then loads the built page in jsdom (local KaTeX instead of CDN), renders every lesson, runs interactions, reports errors
 const fs = require('fs'),
   { JSDOM, VirtualConsole } = require('jsdom');
 const path = require('path'),
@@ -7,7 +7,7 @@ const path = require('path'),
   dir = path.join(COURSES, slug || '');
 
 if (!slug) {
-  console.log('Usage: node tools/test_dom.js <slug> [lessons, e.g. 1,3]');
+  console.log('Usage: node cli/learn.js test <slug> [lessons, e.g. 1,3]');
   process.exit(1);
 }
 
@@ -39,9 +39,10 @@ w.matchMedia = () => ({ addEventListener() {}, matches: false });
 w.scrollTo = () => {};
 w.eval(fs.readFileSync(ROOT + '/node_modules/katex/dist/katex.min.js', 'utf8'));
 w.eval(fs.readFileSync(ROOT + '/node_modules/katex/dist/contrib/auto-render.min.js', 'utf8'));
-w.eval(script + '\n;window.__L = L; window.__render = render; window.__typeset = typeset;');
+w.eval(script);
+const { L: lessons, render, typeset } = w.Learn;
 const only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
-const N = w.__L.length;
+const N = lessons.length;
 const hooks = fs.existsSync(dir + '/interact.js')
   ? require(dir + '/interact.js')
   : new Proxy({}, { get: () => require('./fuzz.js') });
@@ -53,15 +54,15 @@ for (let i = 1; i <= N; i++) {
 
   try {
     w.location.hash = 'l' + i;
-    w.__render();
-    w.__typeset();
+    render();
+    typeset();
     const d = w.document;
     const bad = d.querySelectorAll('.katex-error').length,
       ok = d.querySelectorAll('.katex').length;
     let extra = '';
 
     if (hooks[i]) extra = hooks[i](w, d) || '';
-    w.__typeset();
+    typeset();
     const bad2 = d.querySelectorAll('.katex-error').length;
 
     if (bad || bad2)
@@ -79,7 +80,7 @@ for (let i = 1; i <= N; i++) {
     const mm = txt.match(/.{0,30}(undefined|NaN|\[object).{0,30}/);
     const undef = mm ? ' TEXT-HAS-undefined/NaN: ' + mm[0] : '';
 
-    rep.push(`L${i} ${w.__L[i - 1].title}: katex ${ok}, errors ${bad}/${bad2}${undef} ${extra}`);
+    rep.push(`L${i} ${lessons[i - 1].title}: katex ${ok}, errors ${bad}/${bad2}${undef} ${extra}`);
   } catch (e) {
     errors.push(`L${i} exception: ${e.stack.split('\n').slice(0, 3).join(' | ')}`);
   }

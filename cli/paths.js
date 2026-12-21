@@ -1,5 +1,5 @@
 // Where the engine lives and where the courses live.
-// ENGINE: this repo (shell/, tools/, node_modules/).
+// ENGINE: this repo (blocks/, runtime/, cli/, node_modules/).
 // CONTENT: the folder with courses/ and shots/. LEARN_CONTENT overrides it; otherwise the engine
 // folder itself when it has courses/, else its parent (engine used as a submodule at <content>/engine).
 const fs = require('fs'),

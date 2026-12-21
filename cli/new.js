@@ -1,5 +1,5 @@
-// Creates courses/<slug>/ from tools/template.
-// Usage: node tools/new.js <slug> "<title>" [area: university|work|self]
+// Creates courses/<slug>/ from template/.
+// Usage: node cli/learn.js new <slug> "<title>" [area: university|work|self]
 const fs = require('fs'),
   path = require('path');
 const { CONTENT: ROOT, COURSES } = require('./paths.js');
@@ -7,7 +7,7 @@ const [slug, title, area = 'self'] = process.argv.slice(2);
 
 if (!slug || !title || !/^[a-z0-9-]+$/.test(slug)) {
   console.log(
-    'Usage: node tools/new.js <slug> "<title>" [university|work|self]  (slug: a-z, 0-9, -)',
+    'Usage: node cli/learn.js new <slug> "<title>" [university|work|self]  (slug: a-z, 0-9, -)',
   );
   process.exit(1);
 }
@@ -38,5 +38,5 @@ const copy = (s, d) => {
   }
 };
 
-copy(path.join(__dirname, 'template'), dst);
+copy(path.join(__dirname, '..', 'template'), dst);
 console.log('created ' + path.relative(ROOT, dst) + '; open http://localhost:4321/c/' + slug + '/');

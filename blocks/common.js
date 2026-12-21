@@ -1,14 +1,14 @@
 /* ---------- helpers ---------- */
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = (v, d = 3) => String(Math.round(v * 10 ** d) / 10 ** d).replace('-', '−');
-const mm = (v, d = 3) => fmt(v, d);
-const sp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let timers = [];
+export const $ = (s, r = document) => r.querySelector(s);
+export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const fmt = (v, d = 3) => String(Math.round(v * 10 ** d) / 10 ** d).replace('-', '−');
+export const mm = (v, d = 3) => fmt(v, d);
+export const sp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+export let timers = [];
 
-function player(btn, tick) {
+export function player(btn, tick) {
   let id = null;
   const stop = () => {
     if (id) {
@@ -35,7 +35,7 @@ function player(btn, tick) {
   });
 }
 
-function sizeCanvas(cv, h) {
+export function sizeCanvas(cv, h) {
   const dpr = window.devicePixelRatio || 1,
     w = cv.clientWidth || 600;
 
@@ -48,18 +48,15 @@ function sizeCanvas(cv, h) {
   return { ctx, w, h };
 }
 
-const clean = (s, max) =>
+export const clean = (s, max) =>
   [...String(s).toLowerCase()]
     .filter((c) => c >= ' ')
     .slice(0, max)
     .join('');
-const vis = (c) => (c === ' ' ? '·' : esc(c));
-const L = [];
-let cur = 0,
-  redraw = null;
+export const vis = (c) => (c === ' ' ? '·' : esc(c));
 
 /* text tape: index row, text row, pattern at offset i. st[q] = 'ok' | 'bad' | 'todo'; rd = [from, to) read range (overlap) */
-function tape(text, pat, i, st, o = {}) {
+export function tape(text, pat, i, st, o = {}) {
   const n = text.length,
     m = pat.length;
   let h = `<div class="tapewrap"><div class="tape" style="grid-template-columns:repeat(${n},minmax(26px,1fr))">`;
@@ -82,7 +79,7 @@ function tape(text, pat, i, st, o = {}) {
   return h + '</div></div>';
 }
 
-function bitsHTML(v, m, o = {}) {
+export function bitsHTML(v, m, o = {}) {
   // v as Number (m <= 30); bit m-1 on the left, bit 0 on the right
   let h = '<div class="bits">';
 
@@ -95,16 +92,16 @@ function bitsHTML(v, m, o = {}) {
   return h + '</div>';
 }
 
-const bin = (v, m) => v.toString(2).padStart(m, '0');
+export const bin = (v, m) => v.toString(2).padStart(m, '0');
 
 /* stepper controls: Back / Step / Autoplay / Reset / range; st = {s}, max() */
-const AUTOPLAY = false;
+export const AUTOPLAY = false;
 
-function stepperHTML(id) {
+export function stepperHTML(id) {
   return `<div class="ctrl"><button id="${id}-back">Back</button><button id="${id}-next" class="primary">Step</button>${AUTOPLAY ? `<button id="${id}-play">Autoplay</button>` : ''}<button id="${id}-reset">Reset</button><input type="range" id="${id}-range" min="0" max="0" value="0" aria-label="Step"><span class="mono" id="${id}-lab"></span></div>`;
 }
 
-function bindStepper(id, st, max, draw) {
+export function bindStepper(id, st, max, draw) {
   const set = (v) => {
     st.s = Math.max(0, Math.min(max(), v));
     const r = $('#' + id + '-range');
@@ -129,7 +126,7 @@ function bindStepper(id, st, max, draw) {
   return set;
 }
 
-function chipsBind(sel, onPick, first = 0) {
+export function chipsBind(sel, onPick, first = 0) {
   const bs = $$(sel + ' button');
   const pick = (i) => {
     bs.forEach((b, j) => b.classList.toggle('on', i === j));
@@ -142,7 +139,7 @@ function chipsBind(sel, onPick, first = 0) {
 }
 
 /* charts */
-function lineChart(cv, o) {
+export function lineChart(cv, o) {
   const { ctx, w, h } = sizeCanvas(cv, o.h || 270);
 
   if (!ctx) return;
@@ -184,7 +181,7 @@ function lineChart(cv, o) {
   ctx.fillStyle = mu;
   o.cats.forEach((c, i) => ctx.fillText(c, X(i), h - padB + 8));
   if (o.xTitle) ctx.fillText(o.xTitle, padL + W / 2, h - 13);
-  o.series.forEach((s, si) => {
+  o.series.forEach((s) => {
     const col = css(s.color);
 
     ctx.strokeStyle = col;
@@ -221,7 +218,7 @@ function lineChart(cv, o) {
   });
 }
 
-function barChart(cv, o) {
+export function barChart(cv, o) {
   // o: {cats, series:[{name,color,vals}], ymax, yd, h}
   const { ctx, w, h } = sizeCanvas(cv, o.h || 250);
 
@@ -282,11 +279,11 @@ function barChart(cv, o) {
   });
 }
 
-const swatches = (ss) =>
+export const swatches = (ss) =>
   `<div class="legend">${ss.map((s) => `<span class="sw"><i style="background:var(${s.color});${s.dash ? 'opacity:.7' : ''}"></i>${s.name}</span>`).join('')}</div>`;
 
 /* quiz block: items [{q, o:[options], a: right index, e: why}] -> buttons, verdict in words, progress dots */
-function quizBind(sel, scoreSel, items) {
+export function quizBind(sel, scoreSel, items) {
   const done = [],
     root = $(sel);
 
@@ -332,7 +329,7 @@ function quizBind(sel, scoreSel, items) {
 }
 
 /* code lines for <pre class="code">: text after "  # " becomes a muted comment */
-const codeLines = (ls) =>
+export const codeLines = (ls) =>
   ls
     .map((l) => {
       const k = l.indexOf('  # ');

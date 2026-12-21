@@ -1,7 +1,10 @@
+import { L, cur, go } from './state.js';
+import { $, esc } from '../blocks/common.js';
+
 /* =====================================================================
    search inside one course: lessons, sections (h3), terms (.lgd), questions (details), "Remember" boxes
    ===================================================================== */
-const CourseSearch = (() => {
+export const CourseSearch = (() => {
   // readable text from LaTeX: L_{95} -> L95, \le -> ≤, other commands, braces and $ dropped (tools/search.js uses it too)
   const TEX = {
     le: '≤',
@@ -91,7 +94,7 @@ const CourseSearch = (() => {
             text: words(e),
           });
       });
-      div.querySelectorAll('.lgd > b, .gloss > b').forEach((e) => {
+      div.querySelectorAll(/** @type {'b'} */ ('.lgd > b, .gloss > b')).forEach((e) => {
         const s = e.nextElementSibling;
 
         if (s)
@@ -110,7 +113,7 @@ const CourseSearch = (() => {
         if (sec) add({ lesson: i, f: sec.f, kind: '', title: sec.title, text: sec.text.trim() });
       };
 
-      [...div.children].forEach((e) => {
+      [.../** @type {HTMLCollectionOf<HTMLElement>} */ (div.children)].forEach((e) => {
         if (e.tagName === 'H3') {
           flush();
           sec = { f: e.dataset.f, title: clean(e.textContent), text: '' };
@@ -180,7 +183,7 @@ const CourseSearch = (() => {
     if (!w)
       return (
         exam
-          ? all.filter(first).sort((a, b) => (a.kind === 'term') - (b.kind === 'term'))
+          ? all.filter(first).sort((a, b) => +(a.kind === 'term') - +(b.kind === 'term'))
           : all.filter((d) => !d.kind && !d.f)
       ).map((d) => ({ ...d, terms: [] })); // empty query: the list of lessons, or of questions and terms
     const opt = {

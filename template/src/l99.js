@@ -1,3 +1,5 @@
+import { quizBind } from 'learn';
+
 /* =====================================================================
    Last lesson: self-check. Quiz tests applying the idea, not recall.
    ===================================================================== */
@@ -10,7 +12,7 @@ const QUIZ = [
   },
 ];
 
-L.push({
+export default {
   title: 'Check yourself',
   ref: '',
   idea: 'Questions with an explanation after every answer.',
@@ -19,4 +21,4 @@ L.push({
   init() {
     quizBind('#l99-quiz', '#l99-score', QUIZ);
   },
-});
+};

@@ -1,17 +1,21 @@
+import { L, SLUG, cur, go, redraw, setCur, setRedraw } from './state.js';
+import { $, $$, esc, timers } from '../blocks/common.js';
+import { CourseSearch } from './search.js';
+
 /* =====================================================================
    shell
    ===================================================================== */
 let seen = new Set();
 
 try {
-  seen = new Set(JSON.parse(localStorage.getItem('{{SLUG}}-seen') || '[]'));
+  seen = new Set(JSON.parse(localStorage.getItem(SLUG + '-seen') || '[]'));
 } catch (e) {}
 
 function mark(i) {
   seen.add(i);
 
   try {
-    localStorage.setItem('{{SLUG}}-seen', JSON.stringify([...seen]));
+    localStorage.setItem(SLUG + '-seen', JSON.stringify([...seen]));
   } catch (e) {}
 }
 
@@ -19,12 +23,12 @@ function mark(i) {
 let done = new Set();
 
 try {
-  done = new Set(JSON.parse(localStorage.getItem('{{SLUG}}-done') || '[]'));
+  done = new Set(JSON.parse(localStorage.getItem(SLUG + '-done') || '[]'));
 } catch (e) {}
 
 function saveDone() {
   try {
-    localStorage.setItem('{{SLUG}}-done', JSON.stringify([...done]));
+    localStorage.setItem(SLUG + '-done', JSON.stringify([...done]));
   } catch (e) {}
 }
 
@@ -60,32 +64,26 @@ function resetProgress() {
   seen.clear();
 
   try {
-    ['done', 'seen', 'last'].forEach((k) => localStorage.removeItem('{{SLUG}}-' + k));
+    ['done', 'seen', 'last'].forEach((k) => localStorage.removeItem(SLUG + '-' + k));
   } catch (e) {}
 
   render();
 }
 
-function go(i) {
-  i = Math.max(0, Math.min(L.length - 1, i));
-  if (location.hash !== '#l' + (i + 1)) location.hash = 'l' + (i + 1);
-  else render();
-}
-
 function render() {
   timers.forEach((t) => t());
-  timers = [];
+  timers.length = 0;
   const m = /^#l(\d+)$/.exec(location.hash);
 
-  cur = m ? Math.max(0, Math.min(L.length - 1, +m[1] - 1)) : 0;
+  setCur(m ? Math.max(0, Math.min(L.length - 1, +m[1] - 1)) : 0);
   const l = L[cur];
 
   mark(cur);
 
   try {
-    localStorage.setItem('{{SLUG}}-last', String(cur));
-    localStorage.setItem('{{SLUG}}-total', String(L.length));
-    localStorage.setItem('learn-last', '{{SLUG}}');
+    localStorage.setItem(SLUG + '-last', String(cur));
+    localStorage.setItem(SLUG + '-total', String(L.length));
+    localStorage.setItem('learn-last', SLUG);
   } catch (e) {}
 
   const cl = $('#crumb-lesson');
@@ -107,7 +105,7 @@ function render() {
   $('#next').onclick = () => go(cur + 1);
   $('#done').onclick = () => toggleDone(cur);
   paintProgress();
-  redraw = l.redraw || null;
+  setRedraw(l.redraw || null);
   l.init && l.init();
   typeset();
   window.scrollTo(0, 0);
@@ -184,7 +182,7 @@ $('#keyhelp').onclick = (e) => {
   if (e.target.id === 'keyhelp') help(false);
 };
 
-CourseSearch.init('{{SLUG}}');
+CourseSearch.init(SLUG);
 if (!HOME_OK) $('#sall').hidden = true;
 let gAt = 0; // time of a lone "g": the next key within 1.5 s completes "g h"
 
@@ -196,7 +194,7 @@ document.addEventListener('keydown', (e) => {
   }
 
   if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-  const t = e.target;
+  const t = /** @type {HTMLElement} */ (e.target);
 
   if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
 
@@ -268,3 +266,6 @@ new MutationObserver(() => {
   redraw && redraw();
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 render();
+
+// tests and the search index read the course through this
+window.Learn = { L, render, typeset };

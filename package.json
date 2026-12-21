@@ -1,33 +1,43 @@
 {
   "name": "learn-engine",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Engine for visual interactive courses written by an AI coding agent: lessons with pictures, step-by-step interactives and a quiz, served on localhost",
   "license": "MIT",
   "repository": "github:vadymchan/learn-engine",
+  "main": "blocks/index.js",
+  "bin": {
+    "learn": "cli/learn.js"
+  },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
-    "serve": "node serve.js",
-    "build": "node tools/build.js",
-    "test": "node tools/test_dom.js",
+    "learn": "node cli/learn.js",
+    "serve": "node cli/serve.js",
+    "build": "node cli/build.js",
+    "test": "node cli/test.js",
+    "shoot": "node cli/shoot.js",
     "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "typecheck": "tsc -p jsconfig.json",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint:fix": "eslint --fix ."
+    "format:check": "prettier --check ."
   },
   "dependencies": {
+    "esbuild": "^0.25.12",
     "katex": "0.16.9",
     "minisearch": "^7.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "jsdom": "^26.0.0",
     "lint-staged": "^17.7.1",
     "playwright": "^1.65.2",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
   },
   "lint-staged": {
     "*.js": [

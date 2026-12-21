@@ -1,15 +1,15 @@
 // Local server: http://localhost:4321 lists courses; /c/<slug>/ rebuilds and serves a course.
-// Usage: node serve.js [port]. Day to day use tools/server.js (start | stop | status | restart).
+// Usage: node cli/serve.js [port]. Day to day use node cli/learn.js server (start | stop | status | restart).
 const http = require('http'),
   fs = require('fs'),
   path = require('path');
 // build.js is re-read on every request, so edits to the builder apply without a restart
 const B = () => {
-  delete require.cache[require.resolve('./tools/build.js')];
-  return require('./tools/build.js');
+  delete require.cache[require.resolve('./build.js')];
+  return require('./build.js');
 };
 const { favicon } = B();
-const { ENGINE, CONTENT, COURSES } = require('./tools/paths.js');
+const { ENGINE, CONTENT, COURSES } = require('./paths.js');
 const PORT = +process.argv[2] || 4321;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -66,8 +66,8 @@ function list() {
           .join('')}</div>`,
     )
     .join('');
-  // tools/home.html and home.css are read on every request, so edits apply without a restart
-  const T = (f) => fs.readFileSync(path.join(ENGINE, 'tools', f), 'utf8');
+  // home/home.html and home.css are read on every request, so edits apply without a restart
+  const T = (f) => fs.readFileSync(path.join(ENGINE, 'home', f), 'utf8');
 
   return T('home.html')
     .replace('{{ICON}}', () => favicon({ glyph: 'L', color: '#12795a' }))
@@ -109,7 +109,7 @@ function handler(req, res) {
       return send(
         res,
         200,
-        JSON.stringify(require('./tools/search.js').docs()),
+        JSON.stringify(require('./search.js').docs()),
         'application/json; charset=utf-8',
       );
     } catch (e) {
@@ -117,7 +117,7 @@ function handler(req, res) {
     }
   }
 
-  if (u === '/home.js') return file(res, path.join(ENGINE, 'tools', 'home-client.js'));
+  if (u === '/home.js') return file(res, path.join(ENGINE, 'home', 'home-client.js'));
   if (u === '/vendor/minisearch.js')
     return file(res, path.join(ENGINE, 'node_modules', 'minisearch', 'dist', 'umd', 'index.js'));
   let m = /^\/vendor\/katex\/(.+)$/.exec(u);
