@@ -30,7 +30,8 @@ Update the engine with `git submodule update --remote engine`.
 | `node engine/tools/server.js [start\|stop\|status\|restart]` | one detached local server on port 4321                                                      |
 | `node engine/tools/build.js <slug> [--cdn]`                  | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file                     |
 | `node engine/tools/test_dom.js <slug> [1,3]`                 | jsdom check: every formula renders, every control is clicked and typed into                 |
-| `npm --prefix engine run lint`                               | ESLint on the engine: errors only, no style rules                                           |
+| `npm --prefix engine run lint`                               | ESLint on the engine                                                                        |
+| `npm --prefix engine run format`                             | Prettier: format the engine (`format:check` only reports)                                   |
 | `node engine/tools/shoot.js <slug> [1,3]`                    | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |
 
 ## What a course page has
@@ -55,7 +56,7 @@ The UI labels are in Ukrainian for now; English UI is on the [roadmap](ROADMAP.m
 
 ## Contributing
 
-CI scans the history for secrets (gitleaks), runs ESLint and the tests on a course made from the template.
+CI scans the history for secrets (gitleaks), runs ESLint, the Prettier check and the tests on a course made from the template.
 
 To work on the engine alone, keep test courses inside it: `LEARN_CONTENT=. node tools/new.js sample "Sample"` (`courses/` is ignored here).
 
