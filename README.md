@@ -21,12 +21,12 @@ git submodule add https://github.com/vadymchan/learn-engine engine
 git -C engine checkout v0.5.0      # pin a release; see Updating
 npm --prefix engine install
 node engine/cli/learn.js new hello "My first course"   # hello: any course name, a-z 0-9 -
-node engine/cli/learn.js server    # http://localhost:4321/c/hello/
+node engine/cli/learn.js server    # prints the address; open /c/hello/ there
 git add -A && git commit -m "first course"
 ```
 
 `new` also writes a `.gitignore` for what the engine generates (`courses/*/dist/`, `shots/`,
-`.server.log`, `.env`). Port 4321 taken by another course folder? See Settings.
+`.server.log`, `.env`). Port taken by another course folder? See Settings.
 
 Then ask your agent: "Read `engine/AGENTS.md` and write a course on <topic> in `courses/hello`."
 
@@ -50,7 +50,7 @@ All commands go through one entry, `node engine/cli/learn.js <command>`:
 | Command                                        | What it does                                                                                |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `new <slug> "<title>" [area]`                  | new course from the template                                                                |
-| `server [start\|stop\|status\|restart] [port]` | one detached local server, port from Settings or 4321                                       |
+| `server [start\|stop\|status\|restart] [port]` | one detached local server, port from Settings                                               |
 | `build <slug> [--cdn]`                         | build `courses/<slug>/dist/index.html`; `--cdn` makes a standalone file                     |
 | `test <slug> [1,3]`                            | jsdom check: every formula renders, every control is clicked and typed into                 |
 | `shoot <slug> [1,3]`                           | real Chrome at 1280 and 390 px: screenshots plus a report of cut text and overflowing boxes |

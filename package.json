@@ -1,6 +1,6 @@
 {
   "name": "learn-engine",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Engine for visual interactive courses written by an AI coding agent: lessons with pictures, step-by-step interactives and a quiz, served on localhost",
   "license": "MIT",

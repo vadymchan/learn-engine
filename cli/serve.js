@@ -1,4 +1,4 @@
-// Local server: http://localhost:<port> (LEARN_PORT or 4321) lists courses; /c/<slug>/ rebuilds and serves a course.
+// Local server: http://localhost:<port> (cli/paths.js) lists courses; /c/<slug>/ rebuilds and serves a course.
 // Usage: node cli/serve.js [port]. Day to day use node cli/learn.js server (start | stop | status | restart).
 const http = require('http'),
   fs = require('fs'),

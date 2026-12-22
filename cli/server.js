@@ -1,5 +1,5 @@
 // One Learn server per machine, started detached so it outlives the shell that started it.
-// Usage: node cli/learn.js server [start | stop | status | restart] [port]   (default: start; port: LEARN_PORT or 4321)
+// Usage: node cli/learn.js server [start | stop | status | restart] [port]   (default: start; port: cli/paths.js)
 // start   - does nothing if a Learn server already answers on the port, else starts one
 // stop    - stops the Learn server on the port (asks it for its pid first)
 // status  - prints whether it runs, its pid and URL

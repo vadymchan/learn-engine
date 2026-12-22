@@ -59,7 +59,7 @@ node engine/cli/learn.js server            # one detached server per port, no-op
 node engine/cli/learn.js server restart    # after editing the engine's cli/
 ```
 
-The course is at `http://localhost:<port>/c/<slug>/`: `LEARN_PORT` from `.env`, or 4321.
+The course is at `/c/<slug>/` on the address `server` prints (port: README "Settings").
 
 ## Feedback loop
 

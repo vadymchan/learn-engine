@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // One entry for every command: node engine/cli/learn.js <command> [args]
 const path = require('path');
+const { PORT } = require('./paths.js');
 const { spawnSync } = require('child_process');
 
 const COMMANDS = {
@@ -8,7 +9,7 @@ const COMMANDS = {
   server: [
     'server.js',
     '[start|stop|status|restart] [port]',
-    'one detached local server, port LEARN_PORT or 4321',
+    `one detached local server, here on port ${PORT}`,
   ],
   build: [
     'build.js',

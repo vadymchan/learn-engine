@@ -25,6 +25,8 @@ function loadEnv(file) {
 }
 
 loadEnv(path.join(CONTENT, '.env'));
-const PORT = +process.env.LEARN_PORT || 4321;
+// the one place the default port is written; docs point to README "Settings"
+const DEFAULT_PORT = 4321;
+const PORT = +process.env.LEARN_PORT || DEFAULT_PORT;
 
 module.exports = { ENGINE, CONTENT, COURSES: path.join(CONTENT, 'courses'), PORT };
