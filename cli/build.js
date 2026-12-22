@@ -8,8 +8,14 @@ const { ENGINE, COURSES } = require('./paths.js');
 
 const KATEX_LOCAL =
   '<link rel="stylesheet" href="/vendor/katex/katex.min.css">\n<script src="/vendor/katex/katex.min.js"></script>\n<script src="/vendor/katex/contrib/auto-render.min.js"></script>';
-const KATEX_CDN =
-  '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">\n<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>';
+// the CDN copy matches the installed version, so the standalone file renders like localhost
+const KATEX_VER = require('katex/package.json').version;
+const KATEX_CDN = ['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js']
+  .map((f) => `https://cdn.jsdelivr.net/npm/katex@${KATEX_VER}/dist/${f}`)
+  .map((u) =>
+    u.endsWith('.css') ? `<link rel="stylesheet" href="${u}">` : `<script src="${u}"></script>`,
+  )
+  .join('\n');
 // course search; inlined in a standalone file, which has no server
 const MINISEARCH = path.join(ENGINE, 'node_modules', 'minisearch', 'dist', 'umd', 'index.js');
 
