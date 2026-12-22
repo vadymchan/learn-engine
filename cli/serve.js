@@ -1,4 +1,4 @@
-// Local server: http://localhost:4321 lists courses; /c/<slug>/ rebuilds and serves a course.
+// Local server: http://localhost:<port> (LEARN_PORT or 4321) lists courses; /c/<slug>/ rebuilds and serves a course.
 // Usage: node cli/serve.js [port]. Day to day use node cli/learn.js server (start | stop | status | restart).
 const http = require('http'),
   fs = require('fs'),
@@ -9,8 +9,8 @@ const B = () => {
   return require('./build.js');
 };
 const { favicon } = B();
-const { ENGINE, CONTENT, COURSES } = require('./paths.js');
-const PORT = +process.argv[2] || 4321;
+const { ENGINE, CONTENT, COURSES, PORT: DEFAULT_PORT } = require('./paths.js');
+const PORT = +process.argv[2] || DEFAULT_PORT;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

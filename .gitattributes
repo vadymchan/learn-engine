@@ -1,0 +1,3 @@
+# LF everywhere, also on Windows clones: Prettier and the hooks expect it
+* text=auto eol=lf
+*.png binary

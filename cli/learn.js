@@ -8,7 +8,7 @@ const COMMANDS = {
   server: [
     'server.js',
     '[start|stop|status|restart] [port]',
-    'one detached local server, port 4321',
+    'one detached local server, port LEARN_PORT or 4321',
   ],
   build: [
     'build.js',

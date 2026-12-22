@@ -12,11 +12,16 @@
 - One entry for every command: `node engine/cli/learn.js <command>`.
 - TypeScript checks the JS (`checkJs`), in CI.
 
-## 0.3 (now)
+## 0.3
 
 - Lessons and the engine are ES modules; esbuild bundles a course into one script.
 - A lesson imports what it uses from `learn`; shared course data is a module, not a global.
 - Tests and the search index read the course through `window.Learn`.
+
+## 0.4 (now)
+
+- Settings in `.env` next to `courses/`: `LEARN_PORT` for the server port (`.env.example`).
+- LF line endings in every clone (`.gitattributes`).
 
 ## Next
 

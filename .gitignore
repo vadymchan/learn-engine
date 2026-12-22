@@ -3,3 +3,4 @@ courses/*/dist/
 shots/
 .server.log
 /courses/
+.env

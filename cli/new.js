@@ -2,7 +2,7 @@
 // Usage: node cli/learn.js new <slug> "<title>" [area: university|work|self]
 const fs = require('fs'),
   path = require('path');
-const { CONTENT: ROOT, COURSES } = require('./paths.js');
+const { CONTENT: ROOT, COURSES, PORT } = require('./paths.js');
 const [slug, title, area = 'self'] = process.argv.slice(2);
 
 if (!slug || !title || !/^[a-z0-9-]+$/.test(slug)) {
@@ -39,4 +39,6 @@ const copy = (s, d) => {
 };
 
 copy(path.join(__dirname, '..', 'template'), dst);
-console.log('created ' + path.relative(ROOT, dst) + '; open http://localhost:4321/c/' + slug + '/');
+console.log(
+  'created ' + path.relative(ROOT, dst) + '; open http://localhost:' + PORT + '/c/' + slug + '/',
+);

@@ -15,7 +15,7 @@ mkdir my-courses && cd my-courses && git init
 git submodule add https://github.com/vadymchan/learn-engine engine
 npm --prefix engine install
 node engine/cli/learn.js new hello "My first course"
-node engine/cli/learn.js server     # http://localhost:4321/c/hello/
+node engine/cli/learn.js server     # http://localhost:4321/c/hello/ (port: see Settings)
 ```
 
 Then ask your agent: "Read `engine/AGENTS.md` and write a course on <topic> in `courses/hello`."
@@ -36,6 +36,19 @@ All commands go through one entry, `node engine/cli/learn.js <command>`:
 
 Engine checks: `npm --prefix engine run lint` (ESLint), `run typecheck` (TypeScript over the JS),
 `run format` (Prettier).
+
+## Settings
+
+Settings live in `.env` next to `courses/` (copy [`.env.example`](.env.example), keep `.env` out of
+git):
+
+| Variable        | Default                 | What                                                           |
+| --------------- | ----------------------- | -------------------------------------------------------------- |
+| `LEARN_PORT`    | `4321`                  | port of the local server; give each course folder its own      |
+| `LEARN_CONTENT` | the parent of `engine/` | the folder with `courses/`; set it in the shell, not in `.env` |
+
+A variable set in the shell wins over `.env`. A port on the command line wins over both:
+`server start 4322`.
 
 ## A lesson
 
@@ -88,9 +101,6 @@ The interface is in English. Lessons can be written in any language.
 | `cli/`      | the `learn` command: server, builder, scaffolder, tests                |
 | `template/` | the files a new course starts from                                     |
 | `docs/`     | how to write a course                                                  |
-
-`LEARN_CONTENT` points the engine at another content folder; by default it uses the parent of
-`engine/`.
 
 ## Contributing
 

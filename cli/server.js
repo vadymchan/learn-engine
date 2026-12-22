@@ -1,5 +1,5 @@
 // One Learn server per machine, started detached so it outlives the shell that started it.
-// Usage: node cli/learn.js server [start | stop | status | restart] [port]   (default: start 4321)
+// Usage: node cli/learn.js server [start | stop | status | restart] [port]   (default: start; port: LEARN_PORT or 4321)
 // start   - does nothing if a Learn server already answers on the port, else starts one
 // stop    - stops the Learn server on the port (asks it for its pid first)
 // status  - prints whether it runs, its pid and URL
@@ -7,9 +7,9 @@ const http = require('http'),
   fs = require('fs'),
   path = require('path'),
   { spawn } = require('child_process');
-const { ENGINE: ROOT, CONTENT } = require('./paths.js');
+const { ENGINE: ROOT, CONTENT, PORT: DEFAULT_PORT } = require('./paths.js');
 const cmd = process.argv[2] || 'start';
-const PORT = +process.argv[3] || 4321;
+const PORT = +process.argv[3] || DEFAULT_PORT;
 const URL = `http://localhost:${PORT}/`;
 const LOG = path.join(CONTENT, '.server.log');
 
