@@ -18,10 +18,18 @@
 - A lesson imports what it uses from `learn`; shared course data is a module, not a global.
 - Tests and the search index read the course through `window.Learn`.
 
-## 0.4 (now)
+## 0.4
 
 - Settings in `.env` next to `courses/`: `LEARN_PORT` for the server port (`.env.example`).
 - LF line endings in every clone (`.gitattributes`).
+
+## 0.5 (now)
+
+- The first picture of a stepper is drawn on open (template, README); `test` reports a picture still empty before any click.
+- `server` never reuses or stops the server of another course folder on the same port.
+- `new` writes the course repo's `.gitignore`.
+- KaTeX 0.19, jsdom 29, no audit warnings; the standalone file loads the installed KaTeX version from a CDN.
+- README: requirements, pinning a release, updating, cloning.
 
 ## Next
 
