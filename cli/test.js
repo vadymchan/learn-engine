@@ -59,6 +59,17 @@ for (let i = 1; i <= N; i++) {
     const d = w.document;
     const bad = d.querySelectorAll('.katex-error').length,
       ok = d.querySelectorAll('.katex').length;
+    // a picture still empty after init(): the lesson draws only on the first click
+    const empty = [...d.querySelectorAll('#lesson .fig')].filter(
+      (e) => !e.children.length && !e.textContent.trim(),
+    );
+
+    if (empty.length)
+      errors.push(
+        `L${i} empty picture before any click: ` +
+          empty.map((e) => (e.id ? '#' + e.id : '.fig')).join(', ') +
+          ' (draw the first state in init(), e.g. bindStepper(...)(0))',
+      );
     let extra = '';
 
     if (hooks[i]) extra = hooks[i](w, d) || '';

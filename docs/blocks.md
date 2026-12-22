@@ -10,7 +10,7 @@ needed by a second one moves to `blocks/` and is exported from `blocks/index.js`
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `tape(text, pat, i, st, o)`                           | index row, text row, marker at offset `i`; `st[q]` = `ok`/`bad`/`todo`; `o.hit`, `o.rd`, `o.cur`, `o.ghost` (dashed next position) |
 | `bitsHTML(v, m, o)`                                   | row of bits with their numbers, `o.top`, `o.car`                                                                                   |
-| `stepperHTML(id)` + `bindStepper(id, st, max, draw)`  | Back / Step / Reset / range; `draw()` after every step                                                                             |
+| `stepperHTML(id)` + `bindStepper(id, st, max, draw)`  | Back / Step / Reset / range; `draw()` after every step; returns `set`, call `bindStepper(...)(0)` to draw the first state          |
 | `chipsBind(sel, onPick)`                              | preset buttons (`.chips`), one active                                                                                              |
 | `lineChart(cv, o)`, `barChart(cv, o)`, `swatches(ss)` | canvas charts, redrawn on theme change via `redraw`                                                                                |
 | `quizBind(sel, scoreSel, items)`                      | quiz `{q, o, a, e}`, verdict in words, progress dots (see `template/src/l99.js`)                                                   |

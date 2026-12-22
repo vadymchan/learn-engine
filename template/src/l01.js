@@ -39,6 +39,6 @@ export default {
         );
         $('#l1-say').innerHTML = `Position ${i}: ${ok ? '<b>match</b>' : 'no match'}.`;
       },
-    );
+    )(0);
   },
 };
