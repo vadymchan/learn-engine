@@ -55,11 +55,11 @@ Follow [style.md](style.md), build from the blocks in [blocks.md](blocks.md). La
 ## 6. Hand over
 
 ```
-node engine/cli/learn.js server            # one detached server per machine, no-op if it runs
+node engine/cli/learn.js server            # one detached server per port, no-op if this folder's runs
 node engine/cli/learn.js server restart    # after editing the engine's cli/
 ```
 
-The course is at `http://localhost:4321/c/<slug>/`.
+The course is at `http://localhost:<port>/c/<slug>/`: `LEARN_PORT` from `.env`, or 4321.
 
 ## Feedback loop
 

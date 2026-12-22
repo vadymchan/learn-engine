@@ -41,9 +41,22 @@ function probe() {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// a Learn server of another course folder on this port: never reuse or stop it
+const foreign = (p) =>
+  p && p !== 'other' && p.root && path.resolve(p.root).toLowerCase() !== CONTENT.toLowerCase();
+
+function refuse(p) {
+  console.log(
+    `port ${PORT} is used by the Learn server of another folder: ${p.root} (pid ${p.pid}).\n` +
+      'Give this folder its own port: LEARN_PORT=<port> in .env next to courses/, or server start <port>.',
+  );
+  process.exit(1);
+}
+
 async function start() {
   const p = await probe();
 
+  if (foreign(p)) refuse(p);
   if (p && p !== 'other') return console.log(`already running: ${URL} (pid ${p.pid})`);
 
   if (p === 'other') {
@@ -76,6 +89,7 @@ async function stop() {
   const p = await probe();
 
   if (!p) return console.log('not running');
+  if (foreign(p)) refuse(p);
 
   if (p === 'other') {
     console.log(`port ${PORT} is taken by another program, not touching it`);
@@ -101,7 +115,9 @@ async function status() {
       ? 'not running'
       : p === 'other'
         ? `port ${PORT} is taken by another program`
-        : `running: ${URL} (pid ${p.pid})`,
+        : foreign(p)
+          ? `port ${PORT} is used by the Learn server of another folder: ${p.root} (pid ${p.pid})`
+          : `running: ${URL} (pid ${p.pid})`,
   );
 }
 
